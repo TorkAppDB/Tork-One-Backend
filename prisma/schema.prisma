@@ -21,6 +21,7 @@ model Usuario {
   hash_senha  String
 
   carros      Carro[]
+  setups      Setup[]
 
 }
 
@@ -32,7 +33,6 @@ model Carro {
 
   usuario     Usuario @relation(fields: [id_usuario], references: [id])
   foto        Foto?   @relation(fields: [id_foto], references: [id])
-  setups      Setup[]
 
 }
 
@@ -49,8 +49,8 @@ model Setup {
   NM_setup      String
   map_piggyback String
   map_pedalchip Int
-  id_carro      Int
+  id_usuario    Int
 
-  carro Carro @relation(fields: [id_carro], references: [id])
+  usuario Usuario @relation(fields: [id_usuario], references: [id])
   
 }
