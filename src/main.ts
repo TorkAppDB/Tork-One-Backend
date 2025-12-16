@@ -21,7 +21,7 @@ async function bootstrap() {
       forbidNonWhitelisted: true,
     }),
     );
-
+  
   //https://docs.nestjs.com/openapi/introduction
   const config = new DocumentBuilder()
     .setTitle('Tork One API')
