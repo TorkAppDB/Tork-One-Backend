@@ -13,7 +13,7 @@ export class UsuarioService {
   }
 
   async findAll() {
-    const usuarios = this.prisma.usuario.findMany();
+    const usuarios = await this.prisma.usuario.findMany();
     return usuarios;
   }
 
