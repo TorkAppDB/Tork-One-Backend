@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.1.0",
   "engineVersion": "ab635e6b9d606fa5c8fb8b1a7f909c3c3c1c98ba",
   "activeProvider": "postgresql",
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated/prisma\"\n  moduleFormat = \"cjs\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated/prisma\"\n  moduleFormat = \"cjs\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Usuario {\n  id         Int    @id @default(autoincrement())\n  NM_cliente String\n  email      String @unique\n  hash_senha String\n\n  carros Carro[]\n}\n\nmodel Carro {\n  id         Int    @id @default(autoincrement())\n  NM_carro   String\n  id_usuario Int\n  id_foto    Int    @unique\n\n  usuario Usuario @relation(fields: [id_usuario], references: [id])\n  foto    Foto?   @relation(fields: [id_foto], references: [id])\n  setups  Setup[]\n}\n\nmodel Foto {\n  id            Int    @id @default(autoincrement())\n  id_cloudinary Int\n  url           String\n\n  carro Carro?\n}\n\nmodel Setup {\n  id            Int    @id @default(autoincrement())\n  NM_setup      String\n  map_piggyback String\n  map_pedalchip Int\n  id_carro      Int\n\n  carro Carro @relation(fields: [id_carro], references: [id])\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
@@ -28,7 +28,7 @@ const config: runtime.GetPrismaClientConfig = {
   }
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Usuario\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"NM_cliente\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"hash_senha\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"carros\",\"kind\":\"object\",\"type\":\"Carro\",\"relationName\":\"CarroToUsuario\"}],\"dbName\":null},\"Carro\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"NM_carro\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"id_usuario\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"id_foto\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"usuario\",\"kind\":\"object\",\"type\":\"Usuario\",\"relationName\":\"CarroToUsuario\"},{\"name\":\"foto\",\"kind\":\"object\",\"type\":\"Foto\",\"relationName\":\"CarroToFoto\"},{\"name\":\"setups\",\"kind\":\"object\",\"type\":\"Setup\",\"relationName\":\"CarroToSetup\"}],\"dbName\":null},\"Foto\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"id_cloudinary\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"url\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"carro\",\"kind\":\"object\",\"type\":\"Carro\",\"relationName\":\"CarroToFoto\"}],\"dbName\":null},\"Setup\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"NM_setup\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"map_piggyback\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"map_pedalchip\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"id_carro\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"carro\",\"kind\":\"object\",\"type\":\"Carro\",\"relationName\":\"CarroToSetup\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
   const { Buffer } = await import('node:buffer')
@@ -58,8 +58,8 @@ export interface PrismaClientConstructor {
    * @example
    * ```
    * const prisma = new PrismaClient()
-   * // Fetch zero or more Users
-   * const users = await prisma.user.findMany()
+   * // Fetch zero or more Usuarios
+   * const usuarios = await prisma.usuario.findMany()
    * ```
    * 
    * Read more in our [docs](https://pris.ly/d/client).
@@ -80,8 +80,8 @@ export interface PrismaClientConstructor {
  * @example
  * ```
  * const prisma = new PrismaClient()
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Usuarios
+ * const usuarios = await prisma.usuario.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -174,7 +174,45 @@ export interface PrismaClient<
     extArgs: ExtArgs
   }>>
 
-    
+      /**
+   * `prisma.usuario`: Exposes CRUD operations for the **Usuario** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Usuarios
+    * const usuarios = await prisma.usuario.findMany()
+    * ```
+    */
+  get usuario(): Prisma.UsuarioDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.carro`: Exposes CRUD operations for the **Carro** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Carros
+    * const carros = await prisma.carro.findMany()
+    * ```
+    */
+  get carro(): Prisma.CarroDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.foto`: Exposes CRUD operations for the **Foto** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Fotos
+    * const fotos = await prisma.foto.findMany()
+    * ```
+    */
+  get foto(): Prisma.FotoDelegate<ExtArgs, { omit: OmitOpts }>;
+
+  /**
+   * `prisma.setup`: Exposes CRUD operations for the **Setup** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Setups
+    * const setups = await prisma.setup.findMany()
+    * ```
+    */
+  get setup(): Prisma.SetupDelegate<ExtArgs, { omit: OmitOpts }>;
 }
 
 export function getPrismaClientClass(): PrismaClientConstructor {

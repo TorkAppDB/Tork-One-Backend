@@ -51,7 +51,10 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-
+  Usuario: 'Usuario',
+  Carro: 'Carro',
+  Foto: 'Foto',
+  Setup: 'Setup'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -68,4 +71,60 @@ export const TransactionIsolationLevel = {
 } as const
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const UsuarioScalarFieldEnum = {
+  id: 'id',
+  NM_cliente: 'NM_cliente',
+  email: 'email',
+  hash_senha: 'hash_senha'
+} as const
+
+export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
+
+
+export const CarroScalarFieldEnum = {
+  id: 'id',
+  NM_carro: 'NM_carro',
+  id_usuario: 'id_usuario',
+  id_foto: 'id_foto'
+} as const
+
+export type CarroScalarFieldEnum = (typeof CarroScalarFieldEnum)[keyof typeof CarroScalarFieldEnum]
+
+
+export const FotoScalarFieldEnum = {
+  id: 'id',
+  id_cloudinary: 'id_cloudinary',
+  url: 'url'
+} as const
+
+export type FotoScalarFieldEnum = (typeof FotoScalarFieldEnum)[keyof typeof FotoScalarFieldEnum]
+
+
+export const SetupScalarFieldEnum = {
+  id: 'id',
+  NM_setup: 'NM_setup',
+  map_piggyback: 'map_piggyback',
+  map_pedalchip: 'map_pedalchip',
+  id_carro: 'id_carro'
+} as const
+
+export type SetupScalarFieldEnum = (typeof SetupScalarFieldEnum)[keyof typeof SetupScalarFieldEnum]
+
+
+export const SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+} as const
+
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 

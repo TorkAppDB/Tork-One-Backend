@@ -8,4 +8,8 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/Usuario.js'
+export type * from './models/Carro.js'
+export type * from './models/Foto.js'
+export type * from './models/Setup.js'
 export type * from './commonInputTypes.js'
