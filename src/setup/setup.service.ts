@@ -1,26 +1,37 @@
 import { Injectable } from '@nestjs/common';
 import { CreateSetupDto } from './dto/create-setup.dto';
 import { UpdateSetupDto } from './dto/update-setup.dto';
+import { PrismaService } from 'src/prisma/prisma.service';
 
 @Injectable()
 export class SetupService {
-  create(createSetupDto: CreateSetupDto) {
-    return 'This action adds a new setup';
+  constructor(private readonly prisma: PrismaService) {}
+
+  async create(data: CreateSetupDto) {
+    const setup = await this.prisma.setup.create({data});
+    return setup;
   }
 
-  findAll() {
-    return `This action returns all setup`;
+  async findAll() {
+    const setups = await this.prisma.setup.findMany();
+    return setups;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} setup`;
+  async findOne(id: number) {
+    const setup = await this.prisma.setup.findUnique({where: {id}});
+    return setup;
   }
 
-  update(id: number, updateSetupDto: UpdateSetupDto) {
-    return `This action updates a #${id} setup`;
+  async update(id: number, updateSetupDto: UpdateSetupDto) {
+    const setup = await this.prisma.setup.update({
+      where: { id },
+      data: updateSetupDto,
+    });
+    return setup;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} setup`;
+  async remove(id: number) {
+    await this.prisma.setup.delete({where: {id}});
+    return "Setup deletado com sucesso";
   }
 }
