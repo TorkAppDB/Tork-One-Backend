@@ -7,6 +7,6 @@ import { PrismaModule } from 'src/prisma/prisma.module';
 @Module({
   controllers: [CarroController],
   imports: [PrismaModule],
-  providers: [CarroService],
+  providers: [CarroService, PrismaService],
 })
 export class CarroModule {}
