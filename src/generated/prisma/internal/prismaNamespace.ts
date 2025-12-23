@@ -776,7 +776,7 @@ export const SetupScalarFieldEnum = {
   NM_setup: 'NM_setup',
   map_piggyback: 'map_piggyback',
   map_pedalchip: 'map_pedalchip',
-  id_carro: 'id_carro'
+  id_usuario: 'id_usuario'
 } as const
 
 export type SetupScalarFieldEnum = (typeof SetupScalarFieldEnum)[keyof typeof SetupScalarFieldEnum]

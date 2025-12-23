@@ -29,13 +29,13 @@ export type AggregateSetup = {
 export type SetupAvgAggregateOutputType = {
   id: number | null
   map_pedalchip: number | null
-  id_carro: number | null
+  id_usuario: number | null
 }
 
 export type SetupSumAggregateOutputType = {
   id: number | null
   map_pedalchip: number | null
-  id_carro: number | null
+  id_usuario: number | null
 }
 
 export type SetupMinAggregateOutputType = {
@@ -43,7 +43,7 @@ export type SetupMinAggregateOutputType = {
   NM_setup: string | null
   map_piggyback: string | null
   map_pedalchip: number | null
-  id_carro: number | null
+  id_usuario: number | null
 }
 
 export type SetupMaxAggregateOutputType = {
@@ -51,7 +51,7 @@ export type SetupMaxAggregateOutputType = {
   NM_setup: string | null
   map_piggyback: string | null
   map_pedalchip: number | null
-  id_carro: number | null
+  id_usuario: number | null
 }
 
 export type SetupCountAggregateOutputType = {
@@ -59,7 +59,7 @@ export type SetupCountAggregateOutputType = {
   NM_setup: number
   map_piggyback: number
   map_pedalchip: number
-  id_carro: number
+  id_usuario: number
   _all: number
 }
 
@@ -67,13 +67,13 @@ export type SetupCountAggregateOutputType = {
 export type SetupAvgAggregateInputType = {
   id?: true
   map_pedalchip?: true
-  id_carro?: true
+  id_usuario?: true
 }
 
 export type SetupSumAggregateInputType = {
   id?: true
   map_pedalchip?: true
-  id_carro?: true
+  id_usuario?: true
 }
 
 export type SetupMinAggregateInputType = {
@@ -81,7 +81,7 @@ export type SetupMinAggregateInputType = {
   NM_setup?: true
   map_piggyback?: true
   map_pedalchip?: true
-  id_carro?: true
+  id_usuario?: true
 }
 
 export type SetupMaxAggregateInputType = {
@@ -89,7 +89,7 @@ export type SetupMaxAggregateInputType = {
   NM_setup?: true
   map_piggyback?: true
   map_pedalchip?: true
-  id_carro?: true
+  id_usuario?: true
 }
 
 export type SetupCountAggregateInputType = {
@@ -97,7 +97,7 @@ export type SetupCountAggregateInputType = {
   NM_setup?: true
   map_piggyback?: true
   map_pedalchip?: true
-  id_carro?: true
+  id_usuario?: true
   _all?: true
 }
 
@@ -192,7 +192,7 @@ export type SetupGroupByOutputType = {
   NM_setup: string
   map_piggyback: string
   map_pedalchip: number
-  id_carro: number
+  id_usuario: number
   _count: SetupCountAggregateOutputType | null
   _avg: SetupAvgAggregateOutputType | null
   _sum: SetupSumAggregateOutputType | null
@@ -223,8 +223,8 @@ export type SetupWhereInput = {
   NM_setup?: Prisma.StringFilter<"Setup"> | string
   map_piggyback?: Prisma.StringFilter<"Setup"> | string
   map_pedalchip?: Prisma.IntFilter<"Setup"> | number
-  id_carro?: Prisma.IntFilter<"Setup"> | number
-  carro?: Prisma.XOR<Prisma.CarroScalarRelationFilter, Prisma.CarroWhereInput>
+  id_usuario?: Prisma.IntFilter<"Setup"> | number
+  usuario?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
 }
 
 export type SetupOrderByWithRelationInput = {
@@ -232,8 +232,8 @@ export type SetupOrderByWithRelationInput = {
   NM_setup?: Prisma.SortOrder
   map_piggyback?: Prisma.SortOrder
   map_pedalchip?: Prisma.SortOrder
-  id_carro?: Prisma.SortOrder
-  carro?: Prisma.CarroOrderByWithRelationInput
+  id_usuario?: Prisma.SortOrder
+  usuario?: Prisma.UsuarioOrderByWithRelationInput
 }
 
 export type SetupWhereUniqueInput = Prisma.AtLeast<{
@@ -244,8 +244,8 @@ export type SetupWhereUniqueInput = Prisma.AtLeast<{
   NM_setup?: Prisma.StringFilter<"Setup"> | string
   map_piggyback?: Prisma.StringFilter<"Setup"> | string
   map_pedalchip?: Prisma.IntFilter<"Setup"> | number
-  id_carro?: Prisma.IntFilter<"Setup"> | number
-  carro?: Prisma.XOR<Prisma.CarroScalarRelationFilter, Prisma.CarroWhereInput>
+  id_usuario?: Prisma.IntFilter<"Setup"> | number
+  usuario?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
 }, "id">
 
 export type SetupOrderByWithAggregationInput = {
@@ -253,7 +253,7 @@ export type SetupOrderByWithAggregationInput = {
   NM_setup?: Prisma.SortOrder
   map_piggyback?: Prisma.SortOrder
   map_pedalchip?: Prisma.SortOrder
-  id_carro?: Prisma.SortOrder
+  id_usuario?: Prisma.SortOrder
   _count?: Prisma.SetupCountOrderByAggregateInput
   _avg?: Prisma.SetupAvgOrderByAggregateInput
   _max?: Prisma.SetupMaxOrderByAggregateInput
@@ -269,14 +269,14 @@ export type SetupScalarWhereWithAggregatesInput = {
   NM_setup?: Prisma.StringWithAggregatesFilter<"Setup"> | string
   map_piggyback?: Prisma.StringWithAggregatesFilter<"Setup"> | string
   map_pedalchip?: Prisma.IntWithAggregatesFilter<"Setup"> | number
-  id_carro?: Prisma.IntWithAggregatesFilter<"Setup"> | number
+  id_usuario?: Prisma.IntWithAggregatesFilter<"Setup"> | number
 }
 
 export type SetupCreateInput = {
   NM_setup: string
   map_piggyback: string
   map_pedalchip: number
-  carro: Prisma.CarroCreateNestedOneWithoutSetupsInput
+  usuario: Prisma.UsuarioCreateNestedOneWithoutSetupsInput
 }
 
 export type SetupUncheckedCreateInput = {
@@ -284,14 +284,14 @@ export type SetupUncheckedCreateInput = {
   NM_setup: string
   map_piggyback: string
   map_pedalchip: number
-  id_carro: number
+  id_usuario: number
 }
 
 export type SetupUpdateInput = {
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
   map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
-  carro?: Prisma.CarroUpdateOneRequiredWithoutSetupsNestedInput
+  usuario?: Prisma.UsuarioUpdateOneRequiredWithoutSetupsNestedInput
 }
 
 export type SetupUncheckedUpdateInput = {
@@ -299,7 +299,7 @@ export type SetupUncheckedUpdateInput = {
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
   map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
-  id_carro?: Prisma.IntFieldUpdateOperationsInput | number
+  id_usuario?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SetupCreateManyInput = {
@@ -307,7 +307,7 @@ export type SetupCreateManyInput = {
   NM_setup: string
   map_piggyback: string
   map_pedalchip: number
-  id_carro: number
+  id_usuario: number
 }
 
 export type SetupUpdateManyMutationInput = {
@@ -321,7 +321,7 @@ export type SetupUncheckedUpdateManyInput = {
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
   map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
-  id_carro?: Prisma.IntFieldUpdateOperationsInput | number
+  id_usuario?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SetupListRelationFilter = {
@@ -339,13 +339,13 @@ export type SetupCountOrderByAggregateInput = {
   NM_setup?: Prisma.SortOrder
   map_piggyback?: Prisma.SortOrder
   map_pedalchip?: Prisma.SortOrder
-  id_carro?: Prisma.SortOrder
+  id_usuario?: Prisma.SortOrder
 }
 
 export type SetupAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   map_pedalchip?: Prisma.SortOrder
-  id_carro?: Prisma.SortOrder
+  id_usuario?: Prisma.SortOrder
 }
 
 export type SetupMaxOrderByAggregateInput = {
@@ -353,7 +353,7 @@ export type SetupMaxOrderByAggregateInput = {
   NM_setup?: Prisma.SortOrder
   map_piggyback?: Prisma.SortOrder
   map_pedalchip?: Prisma.SortOrder
-  id_carro?: Prisma.SortOrder
+  id_usuario?: Prisma.SortOrder
 }
 
 export type SetupMinOrderByAggregateInput = {
@@ -361,94 +361,94 @@ export type SetupMinOrderByAggregateInput = {
   NM_setup?: Prisma.SortOrder
   map_piggyback?: Prisma.SortOrder
   map_pedalchip?: Prisma.SortOrder
-  id_carro?: Prisma.SortOrder
+  id_usuario?: Prisma.SortOrder
 }
 
 export type SetupSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   map_pedalchip?: Prisma.SortOrder
-  id_carro?: Prisma.SortOrder
+  id_usuario?: Prisma.SortOrder
 }
 
-export type SetupCreateNestedManyWithoutCarroInput = {
-  create?: Prisma.XOR<Prisma.SetupCreateWithoutCarroInput, Prisma.SetupUncheckedCreateWithoutCarroInput> | Prisma.SetupCreateWithoutCarroInput[] | Prisma.SetupUncheckedCreateWithoutCarroInput[]
-  connectOrCreate?: Prisma.SetupCreateOrConnectWithoutCarroInput | Prisma.SetupCreateOrConnectWithoutCarroInput[]
-  createMany?: Prisma.SetupCreateManyCarroInputEnvelope
+export type SetupCreateNestedManyWithoutUsuarioInput = {
+  create?: Prisma.XOR<Prisma.SetupCreateWithoutUsuarioInput, Prisma.SetupUncheckedCreateWithoutUsuarioInput> | Prisma.SetupCreateWithoutUsuarioInput[] | Prisma.SetupUncheckedCreateWithoutUsuarioInput[]
+  connectOrCreate?: Prisma.SetupCreateOrConnectWithoutUsuarioInput | Prisma.SetupCreateOrConnectWithoutUsuarioInput[]
+  createMany?: Prisma.SetupCreateManyUsuarioInputEnvelope
   connect?: Prisma.SetupWhereUniqueInput | Prisma.SetupWhereUniqueInput[]
 }
 
-export type SetupUncheckedCreateNestedManyWithoutCarroInput = {
-  create?: Prisma.XOR<Prisma.SetupCreateWithoutCarroInput, Prisma.SetupUncheckedCreateWithoutCarroInput> | Prisma.SetupCreateWithoutCarroInput[] | Prisma.SetupUncheckedCreateWithoutCarroInput[]
-  connectOrCreate?: Prisma.SetupCreateOrConnectWithoutCarroInput | Prisma.SetupCreateOrConnectWithoutCarroInput[]
-  createMany?: Prisma.SetupCreateManyCarroInputEnvelope
+export type SetupUncheckedCreateNestedManyWithoutUsuarioInput = {
+  create?: Prisma.XOR<Prisma.SetupCreateWithoutUsuarioInput, Prisma.SetupUncheckedCreateWithoutUsuarioInput> | Prisma.SetupCreateWithoutUsuarioInput[] | Prisma.SetupUncheckedCreateWithoutUsuarioInput[]
+  connectOrCreate?: Prisma.SetupCreateOrConnectWithoutUsuarioInput | Prisma.SetupCreateOrConnectWithoutUsuarioInput[]
+  createMany?: Prisma.SetupCreateManyUsuarioInputEnvelope
   connect?: Prisma.SetupWhereUniqueInput | Prisma.SetupWhereUniqueInput[]
 }
 
-export type SetupUpdateManyWithoutCarroNestedInput = {
-  create?: Prisma.XOR<Prisma.SetupCreateWithoutCarroInput, Prisma.SetupUncheckedCreateWithoutCarroInput> | Prisma.SetupCreateWithoutCarroInput[] | Prisma.SetupUncheckedCreateWithoutCarroInput[]
-  connectOrCreate?: Prisma.SetupCreateOrConnectWithoutCarroInput | Prisma.SetupCreateOrConnectWithoutCarroInput[]
-  upsert?: Prisma.SetupUpsertWithWhereUniqueWithoutCarroInput | Prisma.SetupUpsertWithWhereUniqueWithoutCarroInput[]
-  createMany?: Prisma.SetupCreateManyCarroInputEnvelope
+export type SetupUpdateManyWithoutUsuarioNestedInput = {
+  create?: Prisma.XOR<Prisma.SetupCreateWithoutUsuarioInput, Prisma.SetupUncheckedCreateWithoutUsuarioInput> | Prisma.SetupCreateWithoutUsuarioInput[] | Prisma.SetupUncheckedCreateWithoutUsuarioInput[]
+  connectOrCreate?: Prisma.SetupCreateOrConnectWithoutUsuarioInput | Prisma.SetupCreateOrConnectWithoutUsuarioInput[]
+  upsert?: Prisma.SetupUpsertWithWhereUniqueWithoutUsuarioInput | Prisma.SetupUpsertWithWhereUniqueWithoutUsuarioInput[]
+  createMany?: Prisma.SetupCreateManyUsuarioInputEnvelope
   set?: Prisma.SetupWhereUniqueInput | Prisma.SetupWhereUniqueInput[]
   disconnect?: Prisma.SetupWhereUniqueInput | Prisma.SetupWhereUniqueInput[]
   delete?: Prisma.SetupWhereUniqueInput | Prisma.SetupWhereUniqueInput[]
   connect?: Prisma.SetupWhereUniqueInput | Prisma.SetupWhereUniqueInput[]
-  update?: Prisma.SetupUpdateWithWhereUniqueWithoutCarroInput | Prisma.SetupUpdateWithWhereUniqueWithoutCarroInput[]
-  updateMany?: Prisma.SetupUpdateManyWithWhereWithoutCarroInput | Prisma.SetupUpdateManyWithWhereWithoutCarroInput[]
+  update?: Prisma.SetupUpdateWithWhereUniqueWithoutUsuarioInput | Prisma.SetupUpdateWithWhereUniqueWithoutUsuarioInput[]
+  updateMany?: Prisma.SetupUpdateManyWithWhereWithoutUsuarioInput | Prisma.SetupUpdateManyWithWhereWithoutUsuarioInput[]
   deleteMany?: Prisma.SetupScalarWhereInput | Prisma.SetupScalarWhereInput[]
 }
 
-export type SetupUncheckedUpdateManyWithoutCarroNestedInput = {
-  create?: Prisma.XOR<Prisma.SetupCreateWithoutCarroInput, Prisma.SetupUncheckedCreateWithoutCarroInput> | Prisma.SetupCreateWithoutCarroInput[] | Prisma.SetupUncheckedCreateWithoutCarroInput[]
-  connectOrCreate?: Prisma.SetupCreateOrConnectWithoutCarroInput | Prisma.SetupCreateOrConnectWithoutCarroInput[]
-  upsert?: Prisma.SetupUpsertWithWhereUniqueWithoutCarroInput | Prisma.SetupUpsertWithWhereUniqueWithoutCarroInput[]
-  createMany?: Prisma.SetupCreateManyCarroInputEnvelope
+export type SetupUncheckedUpdateManyWithoutUsuarioNestedInput = {
+  create?: Prisma.XOR<Prisma.SetupCreateWithoutUsuarioInput, Prisma.SetupUncheckedCreateWithoutUsuarioInput> | Prisma.SetupCreateWithoutUsuarioInput[] | Prisma.SetupUncheckedCreateWithoutUsuarioInput[]
+  connectOrCreate?: Prisma.SetupCreateOrConnectWithoutUsuarioInput | Prisma.SetupCreateOrConnectWithoutUsuarioInput[]
+  upsert?: Prisma.SetupUpsertWithWhereUniqueWithoutUsuarioInput | Prisma.SetupUpsertWithWhereUniqueWithoutUsuarioInput[]
+  createMany?: Prisma.SetupCreateManyUsuarioInputEnvelope
   set?: Prisma.SetupWhereUniqueInput | Prisma.SetupWhereUniqueInput[]
   disconnect?: Prisma.SetupWhereUniqueInput | Prisma.SetupWhereUniqueInput[]
   delete?: Prisma.SetupWhereUniqueInput | Prisma.SetupWhereUniqueInput[]
   connect?: Prisma.SetupWhereUniqueInput | Prisma.SetupWhereUniqueInput[]
-  update?: Prisma.SetupUpdateWithWhereUniqueWithoutCarroInput | Prisma.SetupUpdateWithWhereUniqueWithoutCarroInput[]
-  updateMany?: Prisma.SetupUpdateManyWithWhereWithoutCarroInput | Prisma.SetupUpdateManyWithWhereWithoutCarroInput[]
+  update?: Prisma.SetupUpdateWithWhereUniqueWithoutUsuarioInput | Prisma.SetupUpdateWithWhereUniqueWithoutUsuarioInput[]
+  updateMany?: Prisma.SetupUpdateManyWithWhereWithoutUsuarioInput | Prisma.SetupUpdateManyWithWhereWithoutUsuarioInput[]
   deleteMany?: Prisma.SetupScalarWhereInput | Prisma.SetupScalarWhereInput[]
 }
 
-export type SetupCreateWithoutCarroInput = {
+export type SetupCreateWithoutUsuarioInput = {
   NM_setup: string
   map_piggyback: string
   map_pedalchip: number
 }
 
-export type SetupUncheckedCreateWithoutCarroInput = {
+export type SetupUncheckedCreateWithoutUsuarioInput = {
   id?: number
   NM_setup: string
   map_piggyback: string
   map_pedalchip: number
 }
 
-export type SetupCreateOrConnectWithoutCarroInput = {
+export type SetupCreateOrConnectWithoutUsuarioInput = {
   where: Prisma.SetupWhereUniqueInput
-  create: Prisma.XOR<Prisma.SetupCreateWithoutCarroInput, Prisma.SetupUncheckedCreateWithoutCarroInput>
+  create: Prisma.XOR<Prisma.SetupCreateWithoutUsuarioInput, Prisma.SetupUncheckedCreateWithoutUsuarioInput>
 }
 
-export type SetupCreateManyCarroInputEnvelope = {
-  data: Prisma.SetupCreateManyCarroInput | Prisma.SetupCreateManyCarroInput[]
+export type SetupCreateManyUsuarioInputEnvelope = {
+  data: Prisma.SetupCreateManyUsuarioInput | Prisma.SetupCreateManyUsuarioInput[]
   skipDuplicates?: boolean
 }
 
-export type SetupUpsertWithWhereUniqueWithoutCarroInput = {
+export type SetupUpsertWithWhereUniqueWithoutUsuarioInput = {
   where: Prisma.SetupWhereUniqueInput
-  update: Prisma.XOR<Prisma.SetupUpdateWithoutCarroInput, Prisma.SetupUncheckedUpdateWithoutCarroInput>
-  create: Prisma.XOR<Prisma.SetupCreateWithoutCarroInput, Prisma.SetupUncheckedCreateWithoutCarroInput>
+  update: Prisma.XOR<Prisma.SetupUpdateWithoutUsuarioInput, Prisma.SetupUncheckedUpdateWithoutUsuarioInput>
+  create: Prisma.XOR<Prisma.SetupCreateWithoutUsuarioInput, Prisma.SetupUncheckedCreateWithoutUsuarioInput>
 }
 
-export type SetupUpdateWithWhereUniqueWithoutCarroInput = {
+export type SetupUpdateWithWhereUniqueWithoutUsuarioInput = {
   where: Prisma.SetupWhereUniqueInput
-  data: Prisma.XOR<Prisma.SetupUpdateWithoutCarroInput, Prisma.SetupUncheckedUpdateWithoutCarroInput>
+  data: Prisma.XOR<Prisma.SetupUpdateWithoutUsuarioInput, Prisma.SetupUncheckedUpdateWithoutUsuarioInput>
 }
 
-export type SetupUpdateManyWithWhereWithoutCarroInput = {
+export type SetupUpdateManyWithWhereWithoutUsuarioInput = {
   where: Prisma.SetupScalarWhereInput
-  data: Prisma.XOR<Prisma.SetupUpdateManyMutationInput, Prisma.SetupUncheckedUpdateManyWithoutCarroInput>
+  data: Prisma.XOR<Prisma.SetupUpdateManyMutationInput, Prisma.SetupUncheckedUpdateManyWithoutUsuarioInput>
 }
 
 export type SetupScalarWhereInput = {
@@ -459,30 +459,30 @@ export type SetupScalarWhereInput = {
   NM_setup?: Prisma.StringFilter<"Setup"> | string
   map_piggyback?: Prisma.StringFilter<"Setup"> | string
   map_pedalchip?: Prisma.IntFilter<"Setup"> | number
-  id_carro?: Prisma.IntFilter<"Setup"> | number
+  id_usuario?: Prisma.IntFilter<"Setup"> | number
 }
 
-export type SetupCreateManyCarroInput = {
+export type SetupCreateManyUsuarioInput = {
   id?: number
   NM_setup: string
   map_piggyback: string
   map_pedalchip: number
 }
 
-export type SetupUpdateWithoutCarroInput = {
+export type SetupUpdateWithoutUsuarioInput = {
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
   map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type SetupUncheckedUpdateWithoutCarroInput = {
+export type SetupUncheckedUpdateWithoutUsuarioInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
   map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type SetupUncheckedUpdateManyWithoutCarroInput = {
+export type SetupUncheckedUpdateManyWithoutUsuarioInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
   map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
@@ -496,8 +496,8 @@ export type SetupSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   NM_setup?: boolean
   map_piggyback?: boolean
   map_pedalchip?: boolean
-  id_carro?: boolean
-  carro?: boolean | Prisma.CarroDefaultArgs<ExtArgs>
+  id_usuario?: boolean
+  usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["setup"]>
 
 export type SetupSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -505,8 +505,8 @@ export type SetupSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   NM_setup?: boolean
   map_piggyback?: boolean
   map_pedalchip?: boolean
-  id_carro?: boolean
-  carro?: boolean | Prisma.CarroDefaultArgs<ExtArgs>
+  id_usuario?: boolean
+  usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["setup"]>
 
 export type SetupSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -514,8 +514,8 @@ export type SetupSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   NM_setup?: boolean
   map_piggyback?: boolean
   map_pedalchip?: boolean
-  id_carro?: boolean
-  carro?: boolean | Prisma.CarroDefaultArgs<ExtArgs>
+  id_usuario?: boolean
+  usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["setup"]>
 
 export type SetupSelectScalar = {
@@ -523,31 +523,31 @@ export type SetupSelectScalar = {
   NM_setup?: boolean
   map_piggyback?: boolean
   map_pedalchip?: boolean
-  id_carro?: boolean
+  id_usuario?: boolean
 }
 
-export type SetupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "NM_setup" | "map_piggyback" | "map_pedalchip" | "id_carro", ExtArgs["result"]["setup"]>
+export type SetupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "NM_setup" | "map_piggyback" | "map_pedalchip" | "id_usuario", ExtArgs["result"]["setup"]>
 export type SetupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  carro?: boolean | Prisma.CarroDefaultArgs<ExtArgs>
+  usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }
 export type SetupIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  carro?: boolean | Prisma.CarroDefaultArgs<ExtArgs>
+  usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }
 export type SetupIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  carro?: boolean | Prisma.CarroDefaultArgs<ExtArgs>
+  usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }
 
 export type $SetupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Setup"
   objects: {
-    carro: Prisma.$CarroPayload<ExtArgs>
+    usuario: Prisma.$UsuarioPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     NM_setup: string
     map_piggyback: string
     map_pedalchip: number
-    id_carro: number
+    id_usuario: number
   }, ExtArgs["result"]["setup"]>
   composites: {}
 }
@@ -942,7 +942,7 @@ readonly fields: SetupFieldRefs;
  */
 export interface Prisma__SetupClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  carro<T extends Prisma.CarroDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CarroDefaultArgs<ExtArgs>>): Prisma.Prisma__CarroClient<runtime.Types.Result.GetResult<Prisma.$CarroPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  usuario<T extends Prisma.UsuarioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsuarioDefaultArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -976,7 +976,7 @@ export interface SetupFieldRefs {
   readonly NM_setup: Prisma.FieldRef<"Setup", 'String'>
   readonly map_piggyback: Prisma.FieldRef<"Setup", 'String'>
   readonly map_pedalchip: Prisma.FieldRef<"Setup", 'Int'>
-  readonly id_carro: Prisma.FieldRef<"Setup", 'Int'>
+  readonly id_usuario: Prisma.FieldRef<"Setup", 'Int'>
 }
     
 

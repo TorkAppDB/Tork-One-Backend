@@ -28,10 +28,10 @@ export class CreateSetupDto {
 
     //estavamos pensando em deixar vários setups para cada carro, porém alinharemos com cliente a preferência
     @ApiProperty({
-        description: 'ID do carro associado ao setup',
+        description: 'ID do usuario associado ao setup',
         example: 1,
     })
     @IsInt()
     @IsNotEmpty()
-    id_carro:number;
+    id_usuario:number;
 }
