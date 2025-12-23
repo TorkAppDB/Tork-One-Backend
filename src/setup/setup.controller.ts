@@ -2,32 +2,43 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { SetupService } from './setup.service';
 import { CreateSetupDto } from './dto/create-setup.dto';
 import { UpdateSetupDto } from './dto/update-setup.dto';
+import { ApiBody, ApiOperation, ApiParam } from '@nestjs/swagger';
 
 @Controller('setup')
 export class SetupController {
   constructor(private readonly setupService: SetupService) {}
 
   @Post()
+  @ApiOperation({ summary: 'Criar um novo setup' })
+  @ApiBody({ type: CreateSetupDto})
   create(@Body() createSetupDto: CreateSetupDto) {
     return this.setupService.create(createSetupDto);
   }
 
   @Get()
+  @ApiOperation({summary: 'Listar todos setups'})
   findAll() {
     return this.setupService.findAll();
   }
 
   @Get(':id')
+  @ApiOperation({summary: 'Buscar setup pelo id'})
+  @ApiParam({ name: 'id', type:Number})
   findOne(@Param('id') id: string) {
     return this.setupService.findOne(+id);
   }
 
   @Patch(':id')
+  @ApiOperation({summary: 'Atualizar um setup'})
+  @ApiParam({name:'id', type:Number})
+  @ApiBody({ type:UpdateSetupDto})
   update(@Param('id') id: string, @Body() updateSetupDto: UpdateSetupDto) {
     return this.setupService.update(+id, updateSetupDto);
   }
 
   @Delete(':id')
+  @ApiOperation({ summary:'Deletar um setup pelo id'})
+  @ApiParam({ name: 'id', type:Number})
   remove(@Param('id') id: string) {
     return this.setupService.remove(+id);
   }

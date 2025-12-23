@@ -209,6 +209,7 @@ export type UsuarioWhereInput = {
   email?: Prisma.StringFilter<"Usuario"> | string
   hash_senha?: Prisma.StringFilter<"Usuario"> | string
   carros?: Prisma.CarroListRelationFilter
+  setups?: Prisma.SetupListRelationFilter
 }
 
 export type UsuarioOrderByWithRelationInput = {
@@ -217,6 +218,7 @@ export type UsuarioOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   hash_senha?: Prisma.SortOrder
   carros?: Prisma.CarroOrderByRelationAggregateInput
+  setups?: Prisma.SetupOrderByRelationAggregateInput
 }
 
 export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
@@ -228,6 +230,7 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   NM_cliente?: Prisma.StringFilter<"Usuario"> | string
   hash_senha?: Prisma.StringFilter<"Usuario"> | string
   carros?: Prisma.CarroListRelationFilter
+  setups?: Prisma.SetupListRelationFilter
 }, "id" | "email">
 
 export type UsuarioOrderByWithAggregationInput = {
@@ -257,6 +260,7 @@ export type UsuarioCreateInput = {
   email: string
   hash_senha: string
   carros?: Prisma.CarroCreateNestedManyWithoutUsuarioInput
+  setups?: Prisma.SetupCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateInput = {
@@ -265,6 +269,7 @@ export type UsuarioUncheckedCreateInput = {
   email: string
   hash_senha: string
   carros?: Prisma.CarroUncheckedCreateNestedManyWithoutUsuarioInput
+  setups?: Prisma.SetupUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUpdateInput = {
@@ -272,6 +277,7 @@ export type UsuarioUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
   carros?: Prisma.CarroUpdateManyWithoutUsuarioNestedInput
+  setups?: Prisma.SetupUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateInput = {
@@ -280,6 +286,7 @@ export type UsuarioUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
   carros?: Prisma.CarroUncheckedUpdateManyWithoutUsuarioNestedInput
+  setups?: Prisma.SetupUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateManyInput = {
@@ -362,10 +369,25 @@ export type UsuarioUpdateOneRequiredWithoutCarrosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutCarrosInput, Prisma.UsuarioUpdateWithoutCarrosInput>, Prisma.UsuarioUncheckedUpdateWithoutCarrosInput>
 }
 
+export type UsuarioCreateNestedOneWithoutSetupsInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutSetupsInput, Prisma.UsuarioUncheckedCreateWithoutSetupsInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutSetupsInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioUpdateOneRequiredWithoutSetupsNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutSetupsInput, Prisma.UsuarioUncheckedCreateWithoutSetupsInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutSetupsInput
+  upsert?: Prisma.UsuarioUpsertWithoutSetupsInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutSetupsInput, Prisma.UsuarioUpdateWithoutSetupsInput>, Prisma.UsuarioUncheckedUpdateWithoutSetupsInput>
+}
+
 export type UsuarioCreateWithoutCarrosInput = {
   NM_cliente: string
   email: string
   hash_senha: string
+  setups?: Prisma.SetupCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutCarrosInput = {
@@ -373,6 +395,7 @@ export type UsuarioUncheckedCreateWithoutCarrosInput = {
   NM_cliente: string
   email: string
   hash_senha: string
+  setups?: Prisma.SetupUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutCarrosInput = {
@@ -395,6 +418,7 @@ export type UsuarioUpdateWithoutCarrosInput = {
   NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  setups?: Prisma.SetupUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutCarrosInput = {
@@ -402,6 +426,53 @@ export type UsuarioUncheckedUpdateWithoutCarrosInput = {
   NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  setups?: Prisma.SetupUncheckedUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioCreateWithoutSetupsInput = {
+  NM_cliente: string
+  email: string
+  hash_senha: string
+  carros?: Prisma.CarroCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioUncheckedCreateWithoutSetupsInput = {
+  id?: number
+  NM_cliente: string
+  email: string
+  hash_senha: string
+  carros?: Prisma.CarroUncheckedCreateNestedManyWithoutUsuarioInput
+}
+
+export type UsuarioCreateOrConnectWithoutSetupsInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutSetupsInput, Prisma.UsuarioUncheckedCreateWithoutSetupsInput>
+}
+
+export type UsuarioUpsertWithoutSetupsInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutSetupsInput, Prisma.UsuarioUncheckedUpdateWithoutSetupsInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutSetupsInput, Prisma.UsuarioUncheckedCreateWithoutSetupsInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutSetupsInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutSetupsInput, Prisma.UsuarioUncheckedUpdateWithoutSetupsInput>
+}
+
+export type UsuarioUpdateWithoutSetupsInput = {
+  NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  carros?: Prisma.CarroUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutSetupsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  carros?: Prisma.CarroUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 
@@ -411,10 +482,12 @@ export type UsuarioUncheckedUpdateWithoutCarrosInput = {
 
 export type UsuarioCountOutputType = {
   carros: number
+  setups: number
 }
 
 export type UsuarioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   carros?: boolean | UsuarioCountOutputTypeCountCarrosArgs
+  setups?: boolean | UsuarioCountOutputTypeCountSetupsArgs
 }
 
 /**
@@ -434,6 +507,13 @@ export type UsuarioCountOutputTypeCountCarrosArgs<ExtArgs extends runtime.Types.
   where?: Prisma.CarroWhereInput
 }
 
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountSetupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SetupWhereInput
+}
+
 
 export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -441,6 +521,7 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   email?: boolean
   hash_senha?: boolean
   carros?: boolean | Prisma.Usuario$carrosArgs<ExtArgs>
+  setups?: boolean | Prisma.Usuario$setupsArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["usuario"]>
 
@@ -468,6 +549,7 @@ export type UsuarioSelectScalar = {
 export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "NM_cliente" | "email" | "hash_senha", ExtArgs["result"]["usuario"]>
 export type UsuarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   carros?: boolean | Prisma.Usuario$carrosArgs<ExtArgs>
+  setups?: boolean | Prisma.Usuario$setupsArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UsuarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -477,6 +559,7 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Usuario"
   objects: {
     carros: Prisma.$CarroPayload<ExtArgs>[]
+    setups: Prisma.$SetupPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -878,6 +961,7 @@ readonly fields: UsuarioFieldRefs;
 export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   carros<T extends Prisma.Usuario$carrosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$carrosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CarroPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  setups<T extends Prisma.Usuario$setupsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$setupsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SetupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1320,6 +1404,30 @@ export type Usuario$carrosArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.CarroScalarFieldEnum | Prisma.CarroScalarFieldEnum[]
+}
+
+/**
+ * Usuario.setups
+ */
+export type Usuario$setupsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Setup
+   */
+  select?: Prisma.SetupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Setup
+   */
+  omit?: Prisma.SetupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SetupInclude<ExtArgs> | null
+  where?: Prisma.SetupWhereInput
+  orderBy?: Prisma.SetupOrderByWithRelationInput | Prisma.SetupOrderByWithRelationInput[]
+  cursor?: Prisma.SetupWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SetupScalarFieldEnum | Prisma.SetupScalarFieldEnum[]
 }
 
 /**
