@@ -746,7 +746,8 @@ export const UsuarioScalarFieldEnum = {
   id: 'id',
   NM_cliente: 'NM_cliente',
   email: 'email',
-  hash_senha: 'hash_senha'
+  hash_senha: 'hash_senha',
+  token_esqueci_senha: 'token_esqueci_senha'
 } as const
 
 export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
@@ -796,6 +797,14 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 

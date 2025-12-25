@@ -1,14 +1,22 @@
-import { HttpException, Injectable } from '@nestjs/common';
+import { BadRequestException, HttpException, Injectable } from '@nestjs/common';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { Prisma } from 'src/generated/prisma/client';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsuarioService {
   constructor(private readonly prisma: PrismaService) {}
 
   async create(data: CreateUsuarioDto) {
-    const usuario = await this.prisma.usuario.create({data});
+    const hashedPassword = await bcrypt.hash(data.hash_senha, 10);
+    const usuario = await this.prisma.usuario.create({
+      data: {
+        ...data,
+        hash_senha: hashedPassword,
+      },
+    });
     if (!usuario) {
       throw new HttpException('Erro ao criar o usuário', 400);
     }
@@ -31,6 +39,56 @@ export class UsuarioService {
     return usuario;
   }
 
+  async findByEmail(email: string) {
+    const user = await this.prisma.usuario.findUnique({ 
+      where : {email: email}
+    });
+    return user
+  }
+  
+  async findByResetToken(token: string) {
+    try {
+      return await this.prisma.usuario.findFirst({
+        where: {
+            token_esqueci_senha: token,
+        } as Prisma.UsuarioWhereInput,
+      });
+    } catch (error) {
+    throw new BadRequestException('Erro ao buscar token de reset: ' + error.message);
+    }
+  }
+
+  async updatePassword(userId: number, hashedPassword: string, hashed: boolean = true) {
+    try {
+      if (!hashed){
+          hashedPassword = await bcrypt.hash(hashedPassword, 10);
+      }
+      return await this.prisma.usuario.update({
+          where: { id: userId },
+              data: {
+                  hash_senha: hashedPassword,
+                  token_esqueci_senha: '',
+          } as Prisma.UsuarioUpdateInput,
+      });
+    } catch (error) {
+      throw new BadRequestException('Erro ao atualizar senha: ' + error.message);
+    }
+  }
+
+
+  async saveResetToken(userId: number, token: string) {
+    try {
+      return await this.prisma.usuario.update({
+        where: { id: userId },
+        data: {
+            token_esqueci_senha: token,
+        } as Prisma.UsuarioUpdateInput,
+      });
+    } catch (error) {
+      throw new BadRequestException('Erro ao salvar token de reset: ' + error.message);
+    }
+  }
+  
   async update(id: number, updateUsuarioDto: UpdateUsuarioDto) {
     const usuario = await this.prisma.usuario.findUnique({where: {id}});
     if (!usuario) {
