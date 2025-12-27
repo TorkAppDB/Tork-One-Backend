@@ -1,11 +1,12 @@
-import { Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { UsuarioService } from 'src/usuario/usuario.service';
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
 import { NovaSenhaDto } from './dto/nova-senha.dto';
-import { transporter } from 'src/main';
+import { MailService } from 'src/mail/mail.service';
+
 
 @Injectable()
 export class AuthService {
@@ -13,15 +14,95 @@ export class AuthService {
         private readonly usuarioService: UsuarioService,
         private readonly prisma: PrismaService,
         private readonly jwtService: JwtService,
+        private readonly mailService:MailService,
     ) {}
 
-    async validateUser(email:string, pass:string): Promise<any> {
-        const user = await this.usuarioService.findByEmail(email);
-        if (user && (await bcrypt.compare(pass, user.hash_senha))) {
+    async preRegister(dto: { nome: string; email: string }) {
+    const userExists = await this.prisma.usuario.findUnique({
+      where: { email: dto.email },
+    });
+
+    // Se já existe e está ativo, não deixa cadastrar de novo
+    if (userExists && userExists.ativo) {
+      throw new BadRequestException('Usuário já cadastrado.');
+    }
+
+    let user = userExists;
+
+    // Se não existe, cria o registro inicial (Inativo e sem senha)
+    if (!user) {
+      user = await this.prisma.usuario.create({
+        data: {
+          NM_cliente: dto.nome,
+          email: dto.email,
+          ativo: false,
+          hash_senha: null,
+        },
+      });
+    }
+
+    // Gera Token JWT (contém o ID do usuário)
+    const payload = { sub: user.id, email: user.email };
+    const token = this.jwtService.sign(payload, {
+      secret: process.env.JWT_SECRET,
+      expiresIn: '30m', 
+    });
+
+    // Pega a URL base do .env cadastro2
+    const baseUrl = process.env.APP_REDIRECT_URL; 
+    
+    // Monta o Deep Link final
+    const deepLink = `${baseUrl}?token=${token}`;
+
+    // Chama o serviço de email (agora passando o nome, email e link)
+    await this.mailService.sendUserConfirmation(
+      user.NM_cliente, 
+      user.email, 
+      deepLink,
+      token
+    );
+
+    return { message: 'Link de confirmação enviado para o e-mail.' };
+  }
+    
+    async completeRegister(dto: { token: string; senha_nova: string }) {
+      try {
+        const payload = this.jwtService.verify(dto.token, { 
+          secret: process.env.JWT_SECRET 
+        });
+
+        const usuarioId = payload.sub; 
+        const hash = await bcrypt.hash(dto.senha_nova, 10);
+
+        await this.prisma.usuario.update({
+          where: { id: usuarioId },
+          data: {
+            hash_senha: hash, 
+            ativo: true,     
+          },
+        });
+
+        return { message: 'Conta ativada com sucesso!' };
+
+      } catch (error) {
+        throw new BadRequestException('Link inválido ou expirado.');
+      }
+    }          
+
+    async validateUser(email: string, pass: string): Promise<any> {
+      const user = await this.usuarioService.findByEmail(email);
+
+        if (
+            user && 
+            user.ativo &&            
+            user.hash_senha &&        
+            (await bcrypt.compare(pass, user.hash_senha))
+        ) {
             const { hash_senha, ...result } = user;
             return result;
         }
-        return null;
+
+      return null;
     }
 
     async login(user:any) {
@@ -39,58 +120,21 @@ export class AuthService {
         return crypto.randomInt(100000, 1000000).toString();
     }
 
-    async esqueciSenha(email: string) {
-      const usuario = await this.usuarioService.findByEmail(email);
+    async enviarToken(email: string) {
+      const usuario = await this.usuarioService.findByEmail(email); // ou this.prisma.usuario...
+      
       if (!usuario) {
         throw new NotFoundException('Email não encontrado.');
       }
-
       const resetToken = this.generateRandomToken();
       await this.usuarioService.saveResetToken(usuario.id, resetToken);
-
-      await transporter.sendMail({
-        from: 'Suporte Tork One <torkoneapp@gmail.com>',
-        to: email,
-        subject: 'Recuperação de Senha - Tork One',
-        html: `
-        <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
-          <table role="presentation" style="width: 100%; border-collapse: collapse;">
-          <tr>
-            <td align="center" style="padding: 40px 0;">
-            <table role="presentation" style="background-color: #ffffff; max-width: 600px; width: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-              <tr>
-              <td style="padding: 30px; text-align: center; background-color: #F10420; color: #ffffff;">
-                <h1 style="margin: 0;">Recuperação de senha</h1>
-              </td>
-              </tr>
-              <tr>
-              <td style="padding: 30px; color: #333;">
-                <p>Olá,</p>
-                <p>Você realizou um pedido de alteração de senha, utilize esse código para fazer a mudança</p>
-                <div style="text-align: center; margin: 30px 0;">
-                <h3 style="color: #F10420;">Seu código de recuperação é: </h2>
-                <h1 style="color: #053345;"><strong>${resetToken}</strong></h1
-                </div>
-                <p>Se você não fez esse pedido, pode ignorar este email.</p>
-                <p>Atenciosamente,<br/>Equipe Tork One</p>
-              </td>
-              </tr>
-              <tr>
-              <td style="padding: 20px; text-align: center; background-color: #f0f0f0; color: #777; font-size: 12px;">
-                © 2025 Tork One. Todos os direitos reservados.
-              </td>
-              </tr>
-            </table>
-            </td>
-          </tr>
-          </table>
-        </body>
-        `,
-      });
+      //manda o email
+      await this.mailService.sendResetPasswordToken(email, resetToken);
 
       return { message: 'Código de recuperação enviado para o email.' };
-  }
-
+    }
+    
+    
   async validarToken(email: string, token: string) {
     const usuario = await this.usuarioService.findByEmail(email);
     if (!usuario || usuario.token_esqueci_senha !== token) {

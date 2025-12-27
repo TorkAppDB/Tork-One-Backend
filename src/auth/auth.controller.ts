@@ -1,13 +1,42 @@
-import { Body, Controller, Param, Patch, Post, UseGuards, Request } from "@nestjs/common";
+import { Body, Controller, Param, Patch, Post, UseGuards, Request, HttpCode, HttpStatus } from "@nestjs/common";
 import { AuthService } from "./auth.service";
 import { ApiOperation, ApiBody, ApiResponse, ApiParam } from "@nestjs/swagger";
 import { NovaSenhaDto } from "./dto/nova-senha.dto";
 import { LoginDto } from './dto/login.dto';
 import { LocalAuthGuard } from './guards/local.authGuard';
+import { ConcluirCadastroDto, PreCadastroDto } from "./dto/cadastro.dto";
 
 @Controller('auth')
 export class AuthController {
     constructor(private readonly authService: AuthService) {}
+
+    @Post('pre-cadastro')
+    @ApiOperation({ 
+        summary: 'Inicia o cadastro ', 
+        description: 'Cria o usuário inativo e envia email com Deep Link.' 
+    })
+    @ApiResponse({ status: 201, description: 'Link de confirmação enviado.' })
+    @ApiResponse({ status: 400, description: 'Usuário já existe e está ativo.' })
+    async preCadastro(@Body() dto: PreCadastroDto) {
+        // O service espera { nome, email }, o DTO garante isso.
+        return await this.authService.preRegister(dto);
+    }
+
+    @Post('concluir-cadastro')
+    @HttpCode(HttpStatus.OK) // Retorna 200 em vez de 201, pois é uma "finalização"
+    @ApiOperation({ 
+        summary: 'Finaliza o cadastro', 
+        description: 'Recebe o token do Deep Link e a senha para ativar a conta.' 
+    })
+    @ApiResponse({ status: 200, description: 'Conta ativada com sucesso.' })
+    @ApiResponse({ status: 400, description: 'Token inválido ou expirado.' })
+    async concluirCadastro(@Body() dto: ConcluirCadastroDto) {
+        // O service espera { token, senha_nova }
+        return await this.authService.completeRegister({ 
+            token: dto.token, 
+            senha_nova: dto.senha
+        });
+    }    
 
     @UseGuards(LocalAuthGuard)
     @Post('login')
@@ -31,9 +60,9 @@ export class AuthController {
     })
     @ApiResponse({ status: 200, description: 'Código enviado com sucesso' })
     @ApiResponse({ status: 404, description: 'Email não encontrado' })
-    @Patch('recuperar-senha')
+    @Post('enviar-token')
     async forgotPassword(@Body('email') email: string) {
-        return await this.authService.esqueciSenha(email);
+        return await this.authService.enviarToken(email);
     }
 
     @ApiOperation({
@@ -64,7 +93,7 @@ export class AuthController {
     @ApiBody({ type: NovaSenhaDto })
     @ApiResponse({ status: 200, description: 'Senha alterada com sucesso' })
     @ApiResponse({ status: 400, description: 'Token inválido ou expirado' })
-    @Patch('recuperar-senha/validar-token/:token')
+    @Patch('recuperar-senha/:token')
     async alterarSenha(@Param('token') token: string, @Body() data: NovaSenhaDto) {
         return await this.authService.atualizarSenha(token, data);
     }
