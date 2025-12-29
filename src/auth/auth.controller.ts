@@ -1,14 +1,26 @@
-import { Body, Controller, Param, Patch, Post, UseGuards, Request, HttpCode, HttpStatus } from "@nestjs/common";
+import { Body, Controller, Param, Patch, Post, UseGuards, Request, HttpCode, HttpStatus, Query, Res, Get } from "@nestjs/common";
 import { AuthService } from "./auth.service";
 import { ApiOperation, ApiBody, ApiResponse, ApiParam } from "@nestjs/swagger";
 import { NovaSenhaDto } from "./dto/nova-senha.dto";
 import { LoginDto } from './dto/login.dto';
 import { LocalAuthGuard } from './guards/local.authGuard';
 import { ConcluirCadastroDto, PreCadastroDto } from "./dto/cadastro.dto";
+import type { Response } from 'express'
 
 @Controller('auth')
 export class AuthController {
     constructor(private readonly authService: AuthService) {}
+
+    @Get('redirect-expo') // Rota do Trampolim
+    async redirectExpo(@Query('token') token: string, @Res() res: Response) {
+    //Quando for pra testar no aplicativo, mudar o link para `exp://${meuIp}:8081/--/cadastro2?token=${token}`
+    //E em produção, apenas passar a rota por meio do nome do aplicativo . Ex: torkone/cadastro2
+    const meuIp = '192.168.2.16'; 
+    const expoUrl = `http://${meuIp}:8081/cadastro2?token=${token}`;
+
+    // Faz o redirecionamento (Status 302)
+    return res.redirect(expoUrl);
+  }
 
     @Post('pre-cadastro')
     @ApiOperation({ 

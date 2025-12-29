@@ -17,7 +17,7 @@ export class MailService {
     });
   }
 
-  async sendUserConfirmation(nome: string, email: string, link: string, token:string) {
+  async sendUserConfirmation(nome: string, email: string, link: string) {
     const htmlTemplate = `
     <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
       <table role="presentation" style="width: 100%; border-collapse: collapse;">
@@ -43,7 +43,6 @@ export class MailService {
 
             <p style="font-size: 12px; color: #666;">Se o botão não funcionar, copie este link: <br/>${link}</p>
             <p>Atenciosamente,<br/>Equipe Tork One</p>
-            <p>${token}</p>
           </td>
           </tr>
           <tr>

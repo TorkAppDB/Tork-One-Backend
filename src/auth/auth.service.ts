@@ -49,17 +49,15 @@ export class AuthService {
     });
 
     // Pega a URL base do .env cadastro2
-    const baseUrl = process.env.APP_REDIRECT_URL; 
-    
+    const backendUrl = 'http://192.168.2.16:3100'
+    const linkParaEmail = `${backendUrl}/auth/redirect-expo?token=${token}`;
     // Monta o Deep Link final
-    const deepLink = `${baseUrl}?token=${token}`;
 
     // Chama o serviço de email (agora passando o nome, email e link)
     await this.mailService.sendUserConfirmation(
       user.NM_cliente, 
       user.email, 
-      deepLink,
-      token
+      linkParaEmail
     );
 
     return { message: 'Link de confirmação enviado para o e-mail.' };
