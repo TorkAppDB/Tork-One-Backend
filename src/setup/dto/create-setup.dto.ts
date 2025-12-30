@@ -1,28 +1,38 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsInt, IsNotEmpty, IsString } from "class-validator";
+import { IsInt, IsNotEmpty, IsString, Max, Min } from "class-validator";
 
 export class CreateSetupDto {
     @ApiProperty({
         description: 'Nome do setup',
         example: 'Racha',
+        minLength: 3,
+        maxLength: 25,
     })
     @IsNotEmpty()
     @IsString()
     NM_setup: string;
     
     @ApiProperty({
-        description: 'Mapa(potencia) do piggyback tabelado pela tabela ASCII',
-        example: 'A',
+        description: 'Mapa (potência) do piggyback - valor de 0 a 6 (compatível com P TORK e G PEDAL)',
+        example: 5,
+        minimum: 0,
+        maximum: 6
     })
     @IsNotEmpty()
-    @IsString()
-    map_piggyback: string;
+    @Min(0)
+    @Max(6)
+    @IsInt()
+    map_piggyback: number;
 
     @ApiProperty({
-        description: 'Mapa(potencia) do pedal chip',
-        example: 1,
+        description: 'Mapa (potência) do pedal chip - valor de 0 a 6',
+        example: 4,
+        minimum: 0,
+        maximum: 6
     })
     @IsInt()
+    @Min(0)
+    @Max(6)
     @IsNotEmpty()
     map_pedalchip: number;
 
