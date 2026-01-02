@@ -7,9 +7,10 @@ import { LocalStrategy } from './strategies/local.strategy';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { JwtStrategy } from './strategies/jwt.strategy';
+import { MailModule } from 'src/mail/mail.module';
 
 @Module({
-  imports: [UsuarioModule],
+  imports: [UsuarioModule, MailModule],
   controllers: [AuthController],
   providers: [AuthService, PrismaService, UsuarioService, LocalStrategy, JwtService, JwtStrategy],
 })

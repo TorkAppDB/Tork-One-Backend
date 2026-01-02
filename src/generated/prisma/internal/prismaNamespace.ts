@@ -747,7 +747,8 @@ export const UsuarioScalarFieldEnum = {
   NM_cliente: 'NM_cliente',
   email: 'email',
   hash_senha: 'hash_senha',
-  token_esqueci_senha: 'token_esqueci_senha'
+  token_esqueci_senha: 'token_esqueci_senha',
+  ativo: 'ativo'
 } as const
 
 export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
@@ -838,6 +839,13 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'String[]'
  */
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 

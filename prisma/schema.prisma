@@ -18,8 +18,9 @@ model Usuario {
   id                  Int         @id @default(autoincrement())
   NM_cliente          String      
   email               String      @unique
-  hash_senha          String
+  hash_senha          String?
   token_esqueci_senha String?
+  ativo               Boolean     @default(false)
 
   carros              Carro[]
   setups              Setup[]
