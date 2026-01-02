@@ -48,7 +48,7 @@ model Foto {
 model Setup {
   id            Int     @id @default(autoincrement())
   NM_setup      String
-  map_piggyback String
+  map_piggyback Int
   map_pedalchip Int
   id_usuario    Int
 

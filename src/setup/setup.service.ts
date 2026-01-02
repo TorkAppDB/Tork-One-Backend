@@ -15,11 +15,11 @@ export class SetupService {
     return setup;
   }
 
-  async findAll() {
-    const setups = await this.prisma.setup.findMany();
-    if (!setups || setups.length === 0) {
-      throw new HttpException('Nenhum setup encontrado', 404);
-    }
+  async findByUsuario(id_usuario: number) {
+    const setups = await this.prisma.setup.findMany({
+      where: { id_usuario }
+    });
+    // Retorna array vazio se não houver setups, sem lançar erro
     return setups;
   }
 

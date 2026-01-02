@@ -1,8 +1,9 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Request } from '@nestjs/common';
 import { SetupService } from './setup.service';
 import { CreateSetupDto } from './dto/create-setup.dto';
 import { UpdateSetupDto } from './dto/update-setup.dto';
-import { ApiBody, ApiOperation, ApiParam } from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiParam, ApiBearerAuth } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../auth/guards/jwt.authGuard';
 
 @Controller('setup')
 export class SetupController {
@@ -15,10 +16,12 @@ export class SetupController {
     return this.setupService.create(createSetupDto);
   }
 
-  @Get()
-  @ApiOperation({summary: 'Listar todos setups'})
-  findAll() {
-    return this.setupService.findAll();
+  @Get('usuario/meus-setups')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @ApiOperation({summary: 'Buscar setups do usuário logado'})
+  findByUsuarioLogado(@Request() req) {
+    return this.setupService.findByUsuario(req.user.id);
   }
 
   @Get(':id')
