@@ -25,8 +25,8 @@ export class MailService {
         <td align="center" style="padding: 40px 0;">
         <table role="presentation" style="background-color: #ffffff; max-width: 600px; width: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
           <tr>
-          <td style="padding: 30px; text-align: center; background-color: #053345; color: #ffffff;">
-            <h2 style="margin: 0;">Bem-vindo ao Tork One!</h2>
+          <td style="padding: 30px; text-align: center; background-color: #F10420; color: #ffffff;">
+            <h1 style="margin: 0;">Bem-vindo ao Tork One!</h1>
           </td>
           </tr>
           <tr>
