@@ -47,9 +47,9 @@ export class AuthService {
       secret: process.env.JWT_SECRET,
       expiresIn: '30m', 
     });
-
-    // Pega a URL base do .env cadastro2
-    const backendUrl = 'http://192.168.2.16:3100'
+    const IP = process.env.IP_LOCAL;
+    // Pega a URL base do .env cadastro2... depende 
+    const backendUrl = `http://${IP}:3100`
     const linkParaEmail = `${backendUrl}/auth/redirect-expo?token=${token}`;
     // Monta o Deep Link final
 
