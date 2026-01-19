@@ -206,4 +206,19 @@ export class AuthService {
 
     return { message: 'Senha alterada com sucesso.' };
   }
+
+  async alterarPerfil(emailAtual: string, data: { nome: string; email: string }) {
+    const usuario = await this.usuarioService.findByEmail(emailAtual);
+    if (!usuario) {
+      throw new NotFoundException('Usuário não encontrado.');
+    }
+
+    if (!usuario.ativo) {
+      throw new UnauthorizedException('Conta inativa.');
+    }
+
+    await this.usuarioService.updateProfile(usuario.id, data.nome, data.email);
+
+    return { message: 'Perfil atualizado com sucesso.' };
+  }
 }

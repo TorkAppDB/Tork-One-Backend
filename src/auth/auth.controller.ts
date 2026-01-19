@@ -2,6 +2,7 @@ import { Body, Controller, Param, Patch, Post, UseGuards, Request, HttpCode, Htt
 import { AuthService } from "./auth.service";
 import { ApiOperation, ApiBody, ApiResponse, ApiParam } from "@nestjs/swagger";
 import { NovaSenhaDto } from "./dto/nova-senha.dto";
+import { AtualizarPerfilDto } from "./dto/atualizar-perfil.dto";
 import { LoginDto } from './dto/login.dto';
 import { LocalAuthGuard } from './guards/local.authGuard';
 import { ConcluirCadastroDto, PreCadastroDto } from "./dto/cadastro.dto";
@@ -128,7 +129,29 @@ export class AuthController {
     @ApiResponse({ status: 400, description: 'Dados inválidos' })
     @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
     @Patch('perfil/alterar-senha')
-    async alterarSenhaPerfil(@Body('email') email: string, @Body() data: NovaSenhaDto) {
-        return await this.authService.alterarSenhaPerfil(email, data);
+    async alterarSenhaPerfil(@Body() body: { email: string; senha: string; confirmarSenha: string }) {
+        return await this.authService.alterarSenhaPerfil(body.email, body);
+    }
+
+    @ApiOperation({
+        summary: 'Alterar dados do perfil',
+        description: 'Altera nome e email do usuário autenticado',
+    })
+    @ApiBody({
+        schema: {
+            type: 'object',
+            properties: {
+                emailAtual: { type: 'string', example: 'usuario@email.com' },
+                nome: { type: 'string', example: 'João Silva' },
+                email: { type: 'string', example: 'novoemail@email.com' },
+            },
+        },
+    })
+    @ApiResponse({ status: 200, description: 'Perfil atualizado com sucesso' })
+    @ApiResponse({ status: 400, description: 'Dados inválidos ou email já em uso' })
+    @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
+    @Patch('perfil/atualizar-dados')
+    async alterarPerfil(@Body() body: { emailAtual: string; nome: string; email: string }) {
+        return await this.authService.alterarPerfil(body.emailAtual, { nome: body.nome, email: body.email });
     }
 }

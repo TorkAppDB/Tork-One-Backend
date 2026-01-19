@@ -88,6 +88,37 @@ export class UsuarioService {
       throw new BadRequestException('Erro ao salvar token de reset: ' + error.message);
     }
   }
+
+  async updateProfile(userId: number, nome: string, email: string) {
+    try {
+      // Verifica se o email já está sendo usado por outro usuário
+      const emailExists = await this.prisma.usuario.findFirst({
+        where: {
+          email: email,
+          NOT: {
+            id: userId,
+          },
+        },
+      });
+
+      if (emailExists) {
+        throw new BadRequestException('Este email já está sendo usado por outro usuário.');
+      }
+
+      return await this.prisma.usuario.update({
+        where: { id: userId },
+        data: {
+          NM_cliente: nome,
+          email: email,
+        } as Prisma.UsuarioUpdateInput,
+      });
+    } catch (error) {
+      if (error instanceof BadRequestException) {
+        throw error;
+      }
+      throw new BadRequestException('Erro ao atualizar perfil: ' + error.message);
+    }
+  }
   
   async update(id: number, updateUsuarioDto: UpdateUsuarioDto) {
     const usuario = await this.prisma.usuario.findUnique({where: {id}});
