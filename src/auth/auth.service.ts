@@ -24,7 +24,7 @@ export class AuthService {
 
     // Se já existe e está ativo, não deixa cadastrar de novo
     if (userExists && userExists.ativo) {
-      throw new BadRequestException('Usuário já cadastrado.');
+      throw new BadRequestException('Este email já está cadastrado. Faça login ou use outro email.');
     }
 
     let user = userExists;
@@ -90,28 +90,54 @@ export class AuthService {
     async validateUser(email: string, pass: string): Promise<any> {
       const user = await this.usuarioService.findByEmail(email);
 
-        if (
-            user && 
-            user.ativo &&            
-            user.hash_senha &&        
-            (await bcrypt.compare(pass, user.hash_senha))
-        ) {
-            const { hash_senha, ...result } = user;
-            return result;
-        }
+      // Usuário não existe
+      if (!user) {
+        throw new NotFoundException('Usuário não encontrado. Verifique o email digitado.');
+      }
 
-      return null;
+      // Conta não está ativa
+      if (!user.ativo) {
+        throw new UnauthorizedException('Sua conta ainda não foi ativada. Verifique seu email.');
+      }
+
+      // Senha não foi configurada (caso edge)
+      if (!user.hash_senha) {
+        throw new UnauthorizedException('Conta sem senha configurada. Complete seu cadastro.');
+      }
+
+      // Senha incorreta
+      const senhaValida = await bcrypt.compare(pass, user.hash_senha);
+      if (!senhaValida) {
+        throw new UnauthorizedException('Email ou senha incorretos.');
+      }
+
+      // Tudo OK, retorna o usuário
+      const { hash_senha, ...result } = user;
+      return result;
     }
 
     async login(user:any) {
-        const payload = { id: user.id, email: user.email };
+        // Validação do objeto user
+        if (!user) {
+            throw new UnauthorizedException('Dados de autenticação inválidos.');
+        }
 
-        const jwtToken = this.jwtService.sign(payload, {
-            secret: process.env.JWT_SECRET,
-            expiresIn: '15d',
-        });
+        if (!user.id || !user.email) {
+            throw new BadRequestException('Dados do usuário estão incompletos.');
+        }
 
-        return { access_token: jwtToken, payload: payload };
+        try {
+            const payload = { id: user.id, email: user.email };
+
+            const jwtToken = this.jwtService.sign(payload, {
+                secret: process.env.JWT_SECRET,
+                expiresIn: '15d',
+            });
+
+            return { access_token: jwtToken, payload: payload };
+        } catch (error) {
+            throw new UnauthorizedException('Erro ao gerar token de autenticação. Tente novamente.');
+        }
     }
 
     generateRandomToken(): string {
@@ -122,7 +148,7 @@ export class AuthService {
       const usuario = await this.usuarioService.findByEmail(email); // ou this.prisma.usuario...
       
       if (!usuario) {
-        throw new NotFoundException('Email não encontrado.');
+        throw new NotFoundException('Email não encontrado. Verifique se digitou corretamente.');
       }
       const resetToken = this.generateRandomToken();
       await this.usuarioService.saveResetToken(usuario.id, resetToken);
@@ -135,21 +161,23 @@ export class AuthService {
     
   async validarToken(email: string, token: string) {
     const usuario = await this.usuarioService.findByEmail(email);
-    if (!usuario || usuario.token_esqueci_senha !== token) {
-      throw new UnauthorizedException('Código inválido ou expirado.');
+    if (!usuario) {
+      throw new NotFoundException('Email não encontrado.');
+    }
+    if (usuario.token_esqueci_senha !== token) {
+      throw new UnauthorizedException('Código inválido ou expirado. Solicite um novo código.');
     }
     return { message: 'Código válido.' };
-
   }
   
   async atualizarSenha(token: string, data: NovaSenhaDto) {
   const usuario = await this.usuarioService.findByResetToken(token);
   if (!usuario) {
-    throw new UnauthorizedException('Código inválido ou expirado.');
+    throw new UnauthorizedException('Código inválido ou expirado. Solicite um novo código.');
   }
   
   if (data.senha !== data.confirmarSenha) {
-    throw new UnauthorizedException('As senhas não coincidem.');
+    throw new BadRequestException('As senhas não coincidem. Digite senhas iguais.');
   }
   
   const hashedPassword = await bcrypt.hash(data.senha, 10);

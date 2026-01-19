@@ -12,11 +12,9 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(email: string, password: string): Promise<any> {
-    console.log(email, password);
+    // O validateUser agora lança exceções específicas
+    // que serão automaticamente capturadas pelo NestJS
     const user = await this.authService.validateUser(email, password);
-    if (!user) {
-      throw new UnauthorizedException();
-    }
     return user;
   }
 }
