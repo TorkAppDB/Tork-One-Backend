@@ -109,4 +109,26 @@ export class AuthController {
     async alterarSenha(@Param('token') token: string, @Body() data: NovaSenhaDto) {
         return await this.authService.atualizarSenha(token, data);
     }
+
+    @ApiOperation({
+        summary: 'Alterar senha no perfil',
+        description: 'Altera a senha do usuário autenticado usando o email',
+    })
+    @ApiBody({
+        schema: {
+            type: 'object',
+            properties: {
+                email: { type: 'string', example: 'usuario@email.com' },
+                senha: { type: 'string', example: 'novaSenha123' },
+                confirmarSenha: { type: 'string', example: 'novaSenha123' },
+            },
+        },
+    })
+    @ApiResponse({ status: 200, description: 'Senha alterada com sucesso' })
+    @ApiResponse({ status: 400, description: 'Dados inválidos' })
+    @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
+    @Patch('perfil/alterar-senha')
+    async alterarSenhaPerfil(@Body('email') email: string, @Body() data: NovaSenhaDto) {
+        return await this.authService.alterarSenhaPerfil(email, data);
+    }
 }
