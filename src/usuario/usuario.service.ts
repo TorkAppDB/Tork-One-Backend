@@ -1,4 +1,4 @@
-import { BadRequestException, HttpException, Injectable } from '@nestjs/common';
+import { BadRequestException, HttpException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
@@ -86,6 +86,31 @@ export class UsuarioService {
       });
     } catch (error) {
       throw new BadRequestException('Erro ao salvar token de reset: ' + error.message);
+    }
+  }
+  async findAndValidatePassword(email: string, senhaAntiga: string) {
+    try {
+      if (!senhaAntiga) {
+        throw new BadRequestException('Senha antiga não fornecida.');
+      }
+
+      const usuario = await this.prisma.usuario.findUnique({
+        where: { email: email },
+      });
+
+      if (!usuario || !usuario.hash_senha) {
+        return null;
+      }
+
+      const senhaValida = await bcrypt.compare(senhaAntiga, usuario.hash_senha);
+      
+      if (!senhaValida) {
+        return null;
+      }
+
+      return usuario;
+    } catch (error) {
+      throw new BadRequestException(error.message);
     }
   }
 

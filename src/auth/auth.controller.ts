@@ -120,6 +120,7 @@ export class AuthController {
             type: 'object',
             properties: {
                 email: { type: 'string', example: 'usuario@email.com' },
+                senhaAntiga: { type: 'string', example: 'senhaAntiga123' },
                 senha: { type: 'string', example: 'novaSenha123' },
                 confirmarSenha: { type: 'string', example: 'novaSenha123' },
             },
@@ -129,8 +130,8 @@ export class AuthController {
     @ApiResponse({ status: 400, description: 'Dados inválidos' })
     @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
     @Patch('perfil/alterar-senha')
-    async alterarSenhaPerfil(@Body() body: { email: string; senha: string; confirmarSenha: string }) {
-        return await this.authService.alterarSenhaPerfil(body.email, body);
+    async alterarSenhaPerfil(@Body() body: { email: string; senhaAntiga:string; senha: string; confirmarSenha: string }) {
+        return await this.authService.alterarSenhaPerfil(body);
     }
 
     @ApiOperation({

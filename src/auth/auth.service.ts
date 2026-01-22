@@ -187,24 +187,31 @@ export class AuthService {
   return { message: 'Senha alterada com sucesso.' };
   }
 
-  async alterarSenhaPerfil(email: string, data: NovaSenhaDto) {
-    const usuario = await this.usuarioService.findByEmail(email);
-    if (!usuario) {
-      throw new NotFoundException('Usuário não encontrado.');
+  async alterarSenhaPerfil( data: NovaSenhaDto) {
+    try{
+      const usuario = await this.usuarioService.findAndValidatePassword(data.email, data.senhaAntiga);
+      if (!usuario) {
+        throw new NotFoundException('Usuário não encontrado.');
+      }
+  
+      if (!usuario.ativo) {
+        throw new UnauthorizedException('Conta inativa.');
+      }
+      
+      const hashedPassword = await bcrypt.hash(data.senha, 10);
+      await this.usuarioService.updatePassword(usuario.id, hashedPassword);
+  
+      return { message: 'Senha alterada com sucesso.' };
+
+    } catch(error) {
+      throw new BadRequestException('Erro ao validar senha: ' + error.message);
     }
+    
+    
+    // Validar senha antiga usando a função otimizada do usuarioService
 
-    if (!usuario.ativo) {
-      throw new UnauthorizedException('Conta inativa.');
-    }
+    
 
-    if (data.senha !== data.confirmarSenha) {
-      throw new BadRequestException('As senhas não coincidem. Digite senhas iguais.');
-    }
-
-    const hashedPassword = await bcrypt.hash(data.senha, 10);
-    await this.usuarioService.updatePassword(usuario.id, hashedPassword);
-
-    return { message: 'Senha alterada com sucesso.' };
   }
 
   async alterarPerfil(emailAtual: string, data: { nome: string; email: string }) {
