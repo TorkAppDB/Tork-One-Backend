@@ -1,8 +1,9 @@
 import { Body, Controller, Param, Patch, Post, UseGuards, Request, HttpCode, HttpStatus, Query, Res, Get } from "@nestjs/common";
 import { AuthService } from "./auth.service";
 import { ApiOperation, ApiBody, ApiResponse, ApiParam } from "@nestjs/swagger";
-import { NovaSenhaDto } from "./dto/nova-senha.dto";
+import { NovaSenhaDto } from "./dto/esqueceu-senha.dto";
 import { AtualizarPerfilDto } from "./dto/atualizar-perfil.dto";
+import { AtualizarSenhaPerfilDto } from "./dto/atualizar-perfil.dto";
 import { LoginDto } from './dto/login.dto';
 import { LocalAuthGuard } from './guards/local.authGuard';
 import { ConcluirCadastroDto, PreCadastroDto } from "./dto/cadastro.dto";
@@ -115,44 +116,25 @@ export class AuthController {
         summary: 'Alterar senha no perfil',
         description: 'Altera a senha do usuário autenticado usando o email',
     })
-    @ApiBody({
-        schema: {
-            type: 'object',
-            properties: {
-                email: { type: 'string', example: 'usuario@email.com' },
-                senhaAntiga: { type: 'string', example: 'senhaAntiga123' },
-                senha: { type: 'string', example: 'novaSenha123' },
-                confirmarSenha: { type: 'string', example: 'novaSenha123' },
-            },
-        },
-    })
+    @ApiBody({ type: AtualizarSenhaPerfilDto })
     @ApiResponse({ status: 200, description: 'Senha alterada com sucesso' })
     @ApiResponse({ status: 400, description: 'Dados inválidos' })
     @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
     @Patch('perfil/alterar-senha')
-    async alterarSenhaPerfil(@Body() body: { email: string; senhaAntiga:string; senha: string; confirmarSenha: string }) {
-        return await this.authService.alterarSenhaPerfil(body);
+    async alterarSenhaPerfil(@Body() data: AtualizarSenhaPerfilDto) {
+        return await this.authService.alterarSenhaPerfil(data);
     }
 
     @ApiOperation({
         summary: 'Alterar dados do perfil',
         description: 'Altera nome e email do usuário autenticado',
     })
-    @ApiBody({
-        schema: {
-            type: 'object',
-            properties: {
-                emailAtual: { type: 'string', example: 'usuario@email.com' },
-                nome: { type: 'string', example: 'João Silva' },
-                email: { type: 'string', example: 'novoemail@email.com' },
-            },
-        },
-    })
+    @ApiBody({ type: AtualizarPerfilDto })
     @ApiResponse({ status: 200, description: 'Perfil atualizado com sucesso' })
     @ApiResponse({ status: 400, description: 'Dados inválidos ou email já em uso' })
     @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
     @Patch('perfil/atualizar-dados')
-    async alterarPerfil(@Body() body: { emailAtual: string; nome: string; email: string }) {
-        return await this.authService.alterarPerfil(body.emailAtual, { nome: body.nome, email: body.email });
+    async alterarPerfil(@Body() data: AtualizarPerfilDto) {
+        return await this.authService.alterarPerfil(data.emailAtual, { nome: data.nome, email: data.email });
     }
 }

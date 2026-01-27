@@ -4,8 +4,9 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { UsuarioService } from 'src/usuario/usuario.service';
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
-import { NovaSenhaDto } from './dto/nova-senha.dto';
+import { NovaSenhaDto } from './dto/esqueceu-senha.dto';
 import { MailService } from 'src/mail/mail.service';
+import { AtualizarSenhaPerfilDto } from './dto/atualizar-perfil.dto';
 
 
 @Injectable()
@@ -187,7 +188,7 @@ export class AuthService {
   return { message: 'Senha alterada com sucesso.' };
   }
 
-  async alterarSenhaPerfil( data: NovaSenhaDto) {
+  async alterarSenhaPerfil( data: AtualizarSenhaPerfilDto) {
     try{
       const usuario = await this.usuarioService.findAndValidatePassword(data.email, data.senhaAntiga);
       if (!usuario) {

@@ -11,4 +11,31 @@ export class AtualizarPerfilDto {
   @IsEmail()
   @IsNotEmpty()
   email: string;
+
+  @ApiProperty({description:"Email atual do usuário", example:"joao@email.com"})
+  @IsEmail()
+  @IsNotEmpty()
+  emailAtual: string;
+}
+
+export class AtualizarSenhaPerfilDto {
+  @ApiProperty({description:"Email do usuário", example:"usuario@example.com"})
+  @IsString()
+  @IsNotEmpty()
+  email: string;
+
+  @ApiProperty({description:"Senha antiga", example:"senha123"})
+  @IsString()
+  @IsNotEmpty()
+  senhaAntiga: string;
+
+  @ApiProperty({description:"Atualizar senha", example:"senha123"})
+  @IsString()
+  @IsNotEmpty()
+  senha: string;
+
+  @ApiProperty({description:"Confirmar senha", example:"senha123"})
+  @IsString()
+  @IsNotEmpty()
+  confirmarSenha: string;
 }
