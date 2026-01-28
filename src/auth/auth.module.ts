@@ -12,6 +12,6 @@ import { MailModule } from 'src/mail/mail.module';
 @Module({
   imports: [UsuarioModule, MailModule],
   controllers: [AuthController],
-  providers: [AuthService, PrismaService, UsuarioService, LocalStrategy, JwtService, JwtStrategy],
+  providers: [AuthService, PrismaService, LocalStrategy, JwtService, JwtStrategy],
 })
 export class AuthModule {}

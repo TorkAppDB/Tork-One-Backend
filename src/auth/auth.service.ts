@@ -6,7 +6,7 @@ import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
 import { NovaSenhaDto } from './dto/esqueceu-senha.dto';
 import { MailService } from 'src/mail/mail.service';
-import { AtualizarSenhaPerfilDto } from './dto/atualizar-perfil.dto';
+import { AtualizarPerfilDto, AtualizarSenhaPerfilDto } from './dto/atualizar-perfil.dto';
 
 
 @Injectable()
@@ -128,7 +128,11 @@ export class AuthService {
         }
 
         try {
-            const payload = { id: user.id, email: user.email };
+            const payload = { 
+                id: user.id, 
+                email: user.email,
+                NM_cliente: user.NM_cliente 
+            };
 
             const jwtToken = this.jwtService.sign(payload, {
                 secret: process.env.JWT_SECRET,
@@ -207,16 +211,10 @@ export class AuthService {
     } catch(error) {
       throw new BadRequestException('Erro ao validar senha: ' + error.message);
     }
-    
-    
-    // Validar senha antiga usando a função otimizada do usuarioService
-
-    
-
   }
 
-  async alterarPerfil(emailAtual: string, data: { nome: string; email: string }) {
-    const usuario = await this.usuarioService.findByEmail(emailAtual);
+  async alterarPerfil(data: AtualizarPerfilDto) {
+    const usuario = await this.usuarioService.findByEmail(data.emailAtual);
     if (!usuario) {
       throw new NotFoundException('Usuário não encontrado.');
     }

@@ -82,7 +82,7 @@ export class MailService {
                 <p>Olá,</p>
                 <p>Você realizou um pedido de alteração de senha, utilize esse código para fazer a mudança</p>
                 <div style="text-align: center; margin: 30px 0;">
-                <h3 style="color: #F10420;">Seu código de recuperação é: </h2>
+                <h3 style="color: #F10420;">Seu código de recuperação é: </h3>
                 <h1 style="color: #053345;"><strong>${token}</strong></h1>
                 </div>
                 <p>Se você não fez esse pedido, pode ignorar este email.</p>

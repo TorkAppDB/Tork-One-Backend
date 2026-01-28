@@ -1,7 +1,7 @@
 import { Body, Controller, Param, Patch, Post, UseGuards, Request, HttpCode, HttpStatus, Query, Res, Get } from "@nestjs/common";
 import { AuthService } from "./auth.service";
 import { ApiOperation, ApiBody, ApiResponse, ApiParam } from "@nestjs/swagger";
-import { NovaSenhaDto } from "./dto/esqueceu-senha.dto";
+import { EnviarTokenDto, NovaSenhaDto, ValidarTokenDto } from "./dto/esqueceu-senha.dto";
 import { AtualizarPerfilDto } from "./dto/atualizar-perfil.dto";
 import { AtualizarSenhaPerfilDto } from "./dto/atualizar-perfil.dto";
 import { LoginDto } from './dto/login.dto';
@@ -64,39 +64,24 @@ export class AuthController {
         summary: 'Recuperação de senha',
         description: 'Envia um código de recuperação para o email do usuário',
     })
-    @ApiBody({
-        schema: {
-        type: 'object',
-        properties: {
-            email: { type: 'string', example: 'usuario@email.com' },
-        },
-        },
-    })
+    @ApiBody({ type: EnviarTokenDto })
     @ApiResponse({ status: 200, description: 'Código enviado com sucesso' })
     @ApiResponse({ status: 404, description: 'Email não encontrado' })
     @Post('enviar-token')
-    async forgotPassword(@Body('email') email: string) {
-        return await this.authService.enviarToken(email);
+    async forgotPassword(@Body() data: EnviarTokenDto) {
+        return await this.authService.enviarToken(data.email);
     }
 
     @ApiOperation({
         summary: 'Validar código de recuperação de senha',
         description: 'Verifica se o código recebido por email é válido',
     })
-    @ApiBody({
-        schema: {
-        type: 'object',
-        properties: {
-            email: { type: 'string', example: 'usuario@email.com' },
-            token: { type: 'string', example: '123456' },
-        },
-        },
-    })
+    @ApiBody({ type: ValidarTokenDto })
     @ApiResponse({ status: 200, description: 'Código válido' })
     @ApiResponse({ status: 400, description: 'Código inválido' })
     @Post('recuperar-senha/validar-token')
-    async validarToken(@Body('email') email: string, @Body('token') token: string) {
-        return await this.authService.validarToken(email, token);
+    async validarToken(@Body() data: ValidarTokenDto) {
+        return await this.authService.validarToken(data.email, data.token);
     }
 
     @ApiOperation({
@@ -120,7 +105,7 @@ export class AuthController {
     @ApiResponse({ status: 200, description: 'Senha alterada com sucesso' })
     @ApiResponse({ status: 400, description: 'Dados inválidos' })
     @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
-    @Patch('perfil/alterar-senha')
+    @Patch('perfil/atualizar-senha')
     async alterarSenhaPerfil(@Body() data: AtualizarSenhaPerfilDto) {
         return await this.authService.alterarSenhaPerfil(data);
     }
@@ -135,6 +120,6 @@ export class AuthController {
     @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
     @Patch('perfil/atualizar-dados')
     async alterarPerfil(@Body() data: AtualizarPerfilDto) {
-        return await this.authService.alterarPerfil(data.emailAtual, { nome: data.nome, email: data.email });
+        return await this.authService.alterarPerfil(data);
     }
 }
