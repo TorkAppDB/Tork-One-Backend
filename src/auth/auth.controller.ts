@@ -18,7 +18,7 @@ export class AuthController {
     //Quando for pra testar no aplicativo, mudar o link para `exp://${meuIp}:8081/--/cadastro2?token=${token}`
     //E em produção, apenas passar a rota por meio do nome do aplicativo . Ex: torkone/cadastro2
     const meuIp = process.env.IP_LOCAL; // Substitua pelo seu IP local
-    const expoUrl = `exp://${meuIp}:8081/--/cadastro2?token=${token}`;
+    const expoUrl = `torkone://cadastro2?token=${token}`;
 
     // Faz o redirecionamento (Status 302)
     return res.redirect(expoUrl);
