@@ -1,8 +1,9 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, Request } from '@nestjs/common';
 import { CarroService } from './carro.service';
 import { CreateCarroDto } from './dto/create-carro.dto';
 import { UpdateCarroDto } from './dto/update-carro.dto';
-import { ApiBody, ApiOperation, ApiParam } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam } from '@nestjs/swagger';
+import { JwtAuthGuard } from 'src/auth/guards/jwt.authGuard';
 
 @Controller('carro')
 export class CarroController {
@@ -10,9 +11,19 @@ export class CarroController {
 
   @Post()
   @ApiOperation({ summary: 'Criar um novo carro' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiBody({ type: CreateCarroDto })
   create(@Body() createCarroDto: CreateCarroDto) {
     return this.carroService.create(createCarroDto);
+  }
+
+  @Get('usuario/meus-carros')
+  @ApiOperation({ summary: 'Listar carros de um usuário' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  findByUsuarioLogado(@Request() req) {
+    return this.carroService.findByUsuario(req.user.id);
   }
 
   @Get()
@@ -30,6 +41,8 @@ export class CarroController {
 
   @Patch(':id')
   @ApiOperation({ summary: 'Atualizar um carro por ID' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiParam({ name: 'id', type: Number })
   @ApiBody({ type: UpdateCarroDto })
   update(@Param('id') id: string, @Body() updateCarroDto: UpdateCarroDto) {
@@ -38,6 +51,8 @@ export class CarroController {
 
   @Delete(':id')
   @ApiOperation({ summary: 'Deletar um carro por ID' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiParam({ name: 'id', type: Number })
   remove(@Param('id') id: string) {
     return this.carroService.remove(+id);

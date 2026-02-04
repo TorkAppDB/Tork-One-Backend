@@ -22,6 +22,12 @@ export class CarroService {
     }
     return carros;
   }
+
+  async findByUsuario(id_usuario: number) {
+    const carros = await this.prisma.carro.findMany({ where: { id_usuario } });
+    return carros; // Retorna array vazio se não houver carros, sem lançar erro
+  }
+  
   //BY ID
   async findOne(id: number) {
     const carro = await this.prisma.carro.findUnique({ where: {id} });
