@@ -18,7 +18,7 @@ export class AuthController {
     //Quando for pra testar no aplicativo, mudar o link para `exp://${meuIp}:8081/--/cadastro2?token=${token}`
     //E em produção, apenas passar a rota por meio do nome do aplicativo . Ex: torkone/cadastro2
     const meuIp = process.env.IP_LOCAL; // Substitua pelo seu IP local
-    const expoUrl = `torkone://cadastro2?token=${token}`;
+    const expoUrl = `exp://${meuIp}:8081/--/cadastro2?token=${token}`;
 
     // Faz o redirecionamento (Status 302)
     return res.redirect(expoUrl);
@@ -67,7 +67,7 @@ export class AuthController {
     @ApiBody({ type: EnviarTokenDto })
     @ApiResponse({ status: 200, description: 'Código enviado com sucesso' })
     @ApiResponse({ status: 404, description: 'Email não encontrado' })
-    @Post('enviar-token')
+    @Post('esqueci-senha/enviar-token')
     async forgotPassword(@Body() data: EnviarTokenDto) {
         return await this.authService.enviarToken(data.email);
     }
@@ -79,7 +79,7 @@ export class AuthController {
     @ApiBody({ type: ValidarTokenDto })
     @ApiResponse({ status: 200, description: 'Código válido' })
     @ApiResponse({ status: 400, description: 'Código inválido' })
-    @Post('recuperar-senha/validar-token')
+    @Post('esqueci-senha/validar-token')
     async validarToken(@Body() data: ValidarTokenDto) {
         return await this.authService.validarToken(data.email, data.token);
     }
@@ -92,7 +92,7 @@ export class AuthController {
     @ApiBody({ type: NovaSenhaDto })
     @ApiResponse({ status: 200, description: 'Senha alterada com sucesso' })
     @ApiResponse({ status: 400, description: 'Token inválido ou expirado' })
-    @Patch('recuperar-senha/:token')
+    @Patch('esqueci-senha/recuperar-senha/:token')
     async alterarSenha(@Param('token') token: string, @Body() data: NovaSenhaDto) {
         return await this.authService.atualizarSenha(token, data);
     }

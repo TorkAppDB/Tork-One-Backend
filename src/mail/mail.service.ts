@@ -41,7 +41,7 @@ export class MailService {
               </a>
             </div>
 
-            <p style="font-size: 12px; color: #666;">Se o botão não funcionar, copie este link: <br/>${link}</p>
+            <p style="font-size: 12px; color: #666;">Se o botão não funcionar, copie este link em algum navegador: <br/>${link}</p>
             <p>Atenciosamente,<br/>Equipe Tork One</p>
           </td>
           </tr>
