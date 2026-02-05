@@ -9,7 +9,9 @@ import { JwtAuthGuard } from '../auth/guards/jwt.authGuard';
 export class SetupController {
   constructor(private readonly setupService: SetupService) {}
 
-  @Post()
+  @Post() 
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary: 'Criar um novo setup' })
   @ApiBody({ type: CreateSetupDto})
   create(@Body() createSetupDto: CreateSetupDto) {
@@ -32,6 +34,8 @@ export class SetupController {
   }
 
   @Patch(':id')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({summary: 'Atualizar um setup'})
   @ApiParam({name:'id', type:Number})
   @ApiBody({ type:UpdateSetupDto})
@@ -40,6 +44,8 @@ export class SetupController {
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
   @ApiOperation({ summary:'Deletar um setup pelo id'})
   @ApiParam({ name: 'id', type:Number})
   remove(@Param('id') id: string) {
