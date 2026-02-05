@@ -31,7 +31,7 @@ model Carro {
   id          Int         @id @default(autoincrement())
   NM_carro    String
   id_usuario  Int
-  id_foto     Int     @unique
+  id_foto     Int?    @unique
 
   usuario     Usuario @relation(fields: [id_usuario], references: [id])
   foto        Foto?   @relation(fields: [id_foto], references: [id])
