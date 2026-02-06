@@ -10,9 +10,9 @@ export class SetupController {
   constructor(private readonly setupService: SetupService) {}
 
   @Post() 
-  @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
   @ApiOperation({ summary: 'Criar um novo setup' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth('access-token')
   @ApiBody({ type: CreateSetupDto})
   create(@Body() createSetupDto: CreateSetupDto) {
     return this.setupService.create(createSetupDto);
@@ -20,7 +20,7 @@ export class SetupController {
 
   @Get('usuario/meus-setups')
   @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @ApiOperation({summary: 'Buscar setups do usuário logado'})
   findByUsuarioLogado(@Request() req) {
     return this.setupService.findByUsuario(req.user.id);
@@ -35,7 +35,7 @@ export class SetupController {
 
   @Patch(':id')
   @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @ApiOperation({summary: 'Atualizar um setup'})
   @ApiParam({name:'id', type:Number})
   @ApiBody({ type:UpdateSetupDto})
@@ -45,7 +45,7 @@ export class SetupController {
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard)
-  @ApiBearerAuth()
+  @ApiBearerAuth('access-token')
   @ApiOperation({ summary:'Deletar um setup pelo id'})
   @ApiParam({ name: 'id', type:Number})
   remove(@Param('id') id: string) {

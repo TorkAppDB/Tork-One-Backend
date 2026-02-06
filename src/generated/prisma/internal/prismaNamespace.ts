@@ -757,8 +757,7 @@ export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeo
 export const CarroScalarFieldEnum = {
   id: 'id',
   NM_carro: 'NM_carro',
-  id_usuario: 'id_usuario',
-  id_foto: 'id_foto'
+  id_usuario: 'id_usuario'
 } as const
 
 export type CarroScalarFieldEnum = (typeof CarroScalarFieldEnum)[keyof typeof CarroScalarFieldEnum]
@@ -767,7 +766,8 @@ export type CarroScalarFieldEnum = (typeof CarroScalarFieldEnum)[keyof typeof Ca
 export const FotoScalarFieldEnum = {
   id: 'id',
   id_cloudinary: 'id_cloudinary',
-  url: 'url'
+  url: 'url',
+  id_carro: 'id_carro'
 } as const
 
 export type FotoScalarFieldEnum = (typeof FotoScalarFieldEnum)[keyof typeof FotoScalarFieldEnum]

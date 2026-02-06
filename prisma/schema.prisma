@@ -31,19 +31,19 @@ model Carro {
   id          Int         @id @default(autoincrement())
   NM_carro    String
   id_usuario  Int
-  id_foto     Int?    @unique
 
   usuario     Usuario @relation(fields: [id_usuario], references: [id])
-  foto        Foto?   @relation(fields: [id_foto], references: [id])
+  foto        Foto?   
 
 }
 
 model Foto {
   id            Int         @id @default(autoincrement())
-  id_cloudinary Int
+  id_cloudinary String
   url           String
-
-  carro         Carro?
+  id_carro      Int         @unique
+ 
+  carro         Carro       @relation(fields: [id_carro], references: [id])
 }
 
 model Setup {
