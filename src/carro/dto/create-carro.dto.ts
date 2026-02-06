@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsInt, IsNotEmpty, IsString } from "class-validator";
+import { IsInt, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { Type } from "class-transformer";
 
 export class CreateCarroDto {
     @ApiProperty({
@@ -14,15 +15,17 @@ export class CreateCarroDto {
         description: 'ID do usuário dono do carro',
         example: 1,
     })
+    @Type(() => Number)
     @IsNotEmpty()
     @IsInt()
     id_usuario: number;
 
     @ApiProperty({
-        description: 'ID da foto do carro',
-        example: 1, 
+        description: 'Foto do carro (opcional)',
+        type: 'string',
+        format: 'binary',
+        required: false,
     })
-    @IsNotEmpty()
-    @IsInt()
-    id_foto:number;
+    @IsOptional()
+    foto?: any; 
 }
