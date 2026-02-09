@@ -767,6 +767,8 @@ export const FotoScalarFieldEnum = {
   id: 'id',
   id_cloudinary: 'id_cloudinary',
   url: 'url',
+  tipo_origem: 'tipo_origem',
+  modelo_id: 'modelo_id',
   id_carro: 'id_carro'
 } as const
 

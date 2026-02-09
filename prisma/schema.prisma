@@ -41,6 +41,8 @@ model Foto {
   id            Int         @id @default(autoincrement())
   id_cloudinary String
   url           String
+  tipo_origem   String?     // 'customizada' | 'modelo'
+  modelo_id     String?     // ID do modelo se tipo_origem = 'modelo'
   id_carro      Int         @unique
  
   carro         Carro       @relation(fields: [id_carro], references: [id])

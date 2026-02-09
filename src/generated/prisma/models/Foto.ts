@@ -40,6 +40,8 @@ export type FotoMinAggregateOutputType = {
   id: number | null
   id_cloudinary: string | null
   url: string | null
+  tipo_origem: string | null
+  modelo_id: string | null
   id_carro: number | null
 }
 
@@ -47,6 +49,8 @@ export type FotoMaxAggregateOutputType = {
   id: number | null
   id_cloudinary: string | null
   url: string | null
+  tipo_origem: string | null
+  modelo_id: string | null
   id_carro: number | null
 }
 
@@ -54,6 +58,8 @@ export type FotoCountAggregateOutputType = {
   id: number
   id_cloudinary: number
   url: number
+  tipo_origem: number
+  modelo_id: number
   id_carro: number
   _all: number
 }
@@ -73,6 +79,8 @@ export type FotoMinAggregateInputType = {
   id?: true
   id_cloudinary?: true
   url?: true
+  tipo_origem?: true
+  modelo_id?: true
   id_carro?: true
 }
 
@@ -80,6 +88,8 @@ export type FotoMaxAggregateInputType = {
   id?: true
   id_cloudinary?: true
   url?: true
+  tipo_origem?: true
+  modelo_id?: true
   id_carro?: true
 }
 
@@ -87,6 +97,8 @@ export type FotoCountAggregateInputType = {
   id?: true
   id_cloudinary?: true
   url?: true
+  tipo_origem?: true
+  modelo_id?: true
   id_carro?: true
   _all?: true
 }
@@ -181,6 +193,8 @@ export type FotoGroupByOutputType = {
   id: number
   id_cloudinary: string
   url: string
+  tipo_origem: string | null
+  modelo_id: string | null
   id_carro: number
   _count: FotoCountAggregateOutputType | null
   _avg: FotoAvgAggregateOutputType | null
@@ -211,6 +225,8 @@ export type FotoWhereInput = {
   id?: Prisma.IntFilter<"Foto"> | number
   id_cloudinary?: Prisma.StringFilter<"Foto"> | string
   url?: Prisma.StringFilter<"Foto"> | string
+  tipo_origem?: Prisma.StringNullableFilter<"Foto"> | string | null
+  modelo_id?: Prisma.StringNullableFilter<"Foto"> | string | null
   id_carro?: Prisma.IntFilter<"Foto"> | number
   carro?: Prisma.XOR<Prisma.CarroScalarRelationFilter, Prisma.CarroWhereInput>
 }
@@ -219,6 +235,8 @@ export type FotoOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   id_cloudinary?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  tipo_origem?: Prisma.SortOrderInput | Prisma.SortOrder
+  modelo_id?: Prisma.SortOrderInput | Prisma.SortOrder
   id_carro?: Prisma.SortOrder
   carro?: Prisma.CarroOrderByWithRelationInput
 }
@@ -231,6 +249,8 @@ export type FotoWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.FotoWhereInput | Prisma.FotoWhereInput[]
   id_cloudinary?: Prisma.StringFilter<"Foto"> | string
   url?: Prisma.StringFilter<"Foto"> | string
+  tipo_origem?: Prisma.StringNullableFilter<"Foto"> | string | null
+  modelo_id?: Prisma.StringNullableFilter<"Foto"> | string | null
   carro?: Prisma.XOR<Prisma.CarroScalarRelationFilter, Prisma.CarroWhereInput>
 }, "id" | "id_carro">
 
@@ -238,6 +258,8 @@ export type FotoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   id_cloudinary?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  tipo_origem?: Prisma.SortOrderInput | Prisma.SortOrder
+  modelo_id?: Prisma.SortOrderInput | Prisma.SortOrder
   id_carro?: Prisma.SortOrder
   _count?: Prisma.FotoCountOrderByAggregateInput
   _avg?: Prisma.FotoAvgOrderByAggregateInput
@@ -253,12 +275,16 @@ export type FotoScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Foto"> | number
   id_cloudinary?: Prisma.StringWithAggregatesFilter<"Foto"> | string
   url?: Prisma.StringWithAggregatesFilter<"Foto"> | string
+  tipo_origem?: Prisma.StringNullableWithAggregatesFilter<"Foto"> | string | null
+  modelo_id?: Prisma.StringNullableWithAggregatesFilter<"Foto"> | string | null
   id_carro?: Prisma.IntWithAggregatesFilter<"Foto"> | number
 }
 
 export type FotoCreateInput = {
   id_cloudinary: string
   url: string
+  tipo_origem?: string | null
+  modelo_id?: string | null
   carro: Prisma.CarroCreateNestedOneWithoutFotoInput
 }
 
@@ -266,12 +292,16 @@ export type FotoUncheckedCreateInput = {
   id?: number
   id_cloudinary: string
   url: string
+  tipo_origem?: string | null
+  modelo_id?: string | null
   id_carro: number
 }
 
 export type FotoUpdateInput = {
   id_cloudinary?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo_origem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelo_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   carro?: Prisma.CarroUpdateOneRequiredWithoutFotoNestedInput
 }
 
@@ -279,6 +309,8 @@ export type FotoUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   id_cloudinary?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo_origem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelo_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id_carro?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -286,18 +318,24 @@ export type FotoCreateManyInput = {
   id?: number
   id_cloudinary: string
   url: string
+  tipo_origem?: string | null
+  modelo_id?: string | null
   id_carro: number
 }
 
 export type FotoUpdateManyMutationInput = {
   id_cloudinary?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo_origem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelo_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type FotoUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   id_cloudinary?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo_origem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelo_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id_carro?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -310,6 +348,8 @@ export type FotoCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_cloudinary?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  tipo_origem?: Prisma.SortOrder
+  modelo_id?: Prisma.SortOrder
   id_carro?: Prisma.SortOrder
 }
 
@@ -322,6 +362,8 @@ export type FotoMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_cloudinary?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  tipo_origem?: Prisma.SortOrder
+  modelo_id?: Prisma.SortOrder
   id_carro?: Prisma.SortOrder
 }
 
@@ -329,6 +371,8 @@ export type FotoMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_cloudinary?: Prisma.SortOrder
   url?: Prisma.SortOrder
+  tipo_origem?: Prisma.SortOrder
+  modelo_id?: Prisma.SortOrder
   id_carro?: Prisma.SortOrder
 }
 
@@ -372,12 +416,16 @@ export type FotoUncheckedUpdateOneWithoutCarroNestedInput = {
 export type FotoCreateWithoutCarroInput = {
   id_cloudinary: string
   url: string
+  tipo_origem?: string | null
+  modelo_id?: string | null
 }
 
 export type FotoUncheckedCreateWithoutCarroInput = {
   id?: number
   id_cloudinary: string
   url: string
+  tipo_origem?: string | null
+  modelo_id?: string | null
 }
 
 export type FotoCreateOrConnectWithoutCarroInput = {
@@ -399,12 +447,16 @@ export type FotoUpdateToOneWithWhereWithoutCarroInput = {
 export type FotoUpdateWithoutCarroInput = {
   id_cloudinary?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo_origem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelo_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type FotoUncheckedUpdateWithoutCarroInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   id_cloudinary?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
+  tipo_origem?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelo_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -413,6 +465,8 @@ export type FotoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   id_cloudinary?: boolean
   url?: boolean
+  tipo_origem?: boolean
+  modelo_id?: boolean
   id_carro?: boolean
   carro?: boolean | Prisma.CarroDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["foto"]>
@@ -421,6 +475,8 @@ export type FotoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   id_cloudinary?: boolean
   url?: boolean
+  tipo_origem?: boolean
+  modelo_id?: boolean
   id_carro?: boolean
   carro?: boolean | Prisma.CarroDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["foto"]>
@@ -429,6 +485,8 @@ export type FotoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   id_cloudinary?: boolean
   url?: boolean
+  tipo_origem?: boolean
+  modelo_id?: boolean
   id_carro?: boolean
   carro?: boolean | Prisma.CarroDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["foto"]>
@@ -437,10 +495,12 @@ export type FotoSelectScalar = {
   id?: boolean
   id_cloudinary?: boolean
   url?: boolean
+  tipo_origem?: boolean
+  modelo_id?: boolean
   id_carro?: boolean
 }
 
-export type FotoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "id_cloudinary" | "url" | "id_carro", ExtArgs["result"]["foto"]>
+export type FotoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "id_cloudinary" | "url" | "tipo_origem" | "modelo_id" | "id_carro", ExtArgs["result"]["foto"]>
 export type FotoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   carro?: boolean | Prisma.CarroDefaultArgs<ExtArgs>
 }
@@ -460,6 +520,8 @@ export type $FotoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: number
     id_cloudinary: string
     url: string
+    tipo_origem: string | null
+    modelo_id: string | null
     id_carro: number
   }, ExtArgs["result"]["foto"]>
   composites: {}
@@ -888,6 +950,8 @@ export interface FotoFieldRefs {
   readonly id: Prisma.FieldRef<"Foto", 'Int'>
   readonly id_cloudinary: Prisma.FieldRef<"Foto", 'String'>
   readonly url: Prisma.FieldRef<"Foto", 'String'>
+  readonly tipo_origem: Prisma.FieldRef<"Foto", 'String'>
+  readonly modelo_id: Prisma.FieldRef<"Foto", 'String'>
   readonly id_carro: Prisma.FieldRef<"Foto", 'Int'>
 }
     

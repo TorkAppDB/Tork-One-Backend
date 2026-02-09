@@ -20,6 +20,8 @@ export class CarroService {
         fotoData = {
           url :uploadResult.secure_url,
           id_cloudinary: uploadResult.public_id,
+          tipo_origem: data.tipo_origem || 'customizada', // Default: customizada
+          modelo_id: data.modelo_id || null,
         };
       }
 
@@ -60,8 +62,8 @@ export class CarroService {
         }
         await this.prisma.foto.delete({ where: { id_carro: id } });
         
-        // Remove apagarFoto e foto do DTO para não tentar atualizar no banco
-        const { apagarFoto, foto, ...dadosSemFlag } = updateCarroDto;
+        // Remove apagarFoto, foto e metadados da foto do DTO
+        const { apagarFoto, foto, tipo_origem, modelo_id, ...dadosSemFlag } = updateCarroDto;
         
         const carroAtualizado = await this.prisma.carro.update({
           where: {id},
@@ -85,7 +87,7 @@ export class CarroService {
       //fazendo upload da nova foto
       if (foto) {
         const uploadResult = await this.cloudinaryService.uploadImage(foto, 'carros');
-        const { apagarFoto, foto: fotoField, ...dadosSemFlag } = updateCarroDto;
+        const { apagarFoto, foto: fotoField, tipo_origem, modelo_id, ...dadosSemFlag } = updateCarroDto;
         const carroAtualizado = await this.prisma.carro.update({
           where: {id},
           data: {
@@ -94,6 +96,8 @@ export class CarroService {
               create: {
                 id_cloudinary: uploadResult.public_id,
                 url: uploadResult.secure_url,
+                tipo_origem: updateCarroDto.tipo_origem || 'customizada',
+                modelo_id: updateCarroDto.modelo_id || null,
               }
             }
           },
@@ -102,7 +106,7 @@ export class CarroService {
         return carroAtualizado;
       } else {
         // Atualiza apenas os dados do carro, sem foto
-        const { apagarFoto, foto, ...dadosSemFlag } = updateCarroDto;
+        const { apagarFoto, foto, tipo_origem, modelo_id, ...dadosSemFlag } = updateCarroDto;
         const carroAtualizado = await this.prisma.carro.update({
           where: {id},
           data: dadosSemFlag,
