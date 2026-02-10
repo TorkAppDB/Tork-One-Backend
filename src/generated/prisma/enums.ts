@@ -9,7 +9,10 @@
 * 🟢 You can import this file directly.
 */
 
+export const ModeloFotoCarro = {
+  MODELO_FOGO: 'MODELO_FOGO',
+  MODELO_RAIO: 'MODELO_RAIO',
+  MODELO_VELOCIMETRO: 'MODELO_VELOCIMETRO'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type ModeloFotoCarro = (typeof ModeloFotoCarro)[keyof typeof ModeloFotoCarro]

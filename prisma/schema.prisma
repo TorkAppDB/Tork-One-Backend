@@ -28,24 +28,34 @@ model Usuario {
 }
 
 model Carro {
-  id          Int         @id @default(autoincrement())
-  NM_carro    String
-  id_usuario  Int
+  id                  Int               @id @default(autoincrement())
+  NM_carro            String
+  id_usuario          Int
+  id_foto_customizada Int?              @unique
+  id_foto_modelo      Int?
 
-  usuario     Usuario @relation(fields: [id_usuario], references: [id])
-  foto        Foto?   
-
+  usuario             Usuario           @relation(fields: [id_usuario], references: [id])
+  fotoCustomizada     FotoCustomizada?  
+  fotoModelo          FotoModelo?       @relation(fields: [id_foto_modelo], references: [id])
 }
 
-model Foto {
+model FotoCustomizada {
   id            Int         @id @default(autoincrement())
   id_cloudinary String
   url           String
-  tipo_origem   String?     // 'customizada' | 'modelo'
-  modelo_id     String?     // ID do modelo se tipo_origem = 'modelo'
   id_carro      Int         @unique
  
-  carro         Carro       @relation(fields: [id_carro], references: [id])
+  carro         Carro       @relation(fields: [id_carro], references: [id], onDelete: Cascade)
+}
+
+model FotoModelo {
+  id            Int              @id @default(autoincrement())
+  modelo_id     ModeloFotoCarro  @unique  // ENUM com valores fixos
+  nome          String           // 'Chamas', 'Raio', 'Velocímetro'
+  id_cloudinary String
+  url           String
+  
+  carros        Carro[]
 }
 
 model Setup {
@@ -59,4 +69,9 @@ model Setup {
   
 }
 
-// ENUMS 
+// ENUMS
+enum ModeloFotoCarro {
+  MODELO_FOGO
+  MODELO_RAIO
+  MODELO_VELOCIMETRO
+}

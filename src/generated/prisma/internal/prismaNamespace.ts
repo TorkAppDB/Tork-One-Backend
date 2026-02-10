@@ -386,7 +386,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Usuario: 'Usuario',
   Carro: 'Carro',
-  Foto: 'Foto',
+  FotoCustomizada: 'FotoCustomizada',
+  FotoModelo: 'FotoModelo',
   Setup: 'Setup'
 } as const
 
@@ -403,7 +404,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "usuario" | "carro" | "foto" | "setup"
+    modelProps: "usuario" | "carro" | "fotoCustomizada" | "fotoModelo" | "setup"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -555,77 +556,151 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Foto: {
-      payload: Prisma.$FotoPayload<ExtArgs>
-      fields: Prisma.FotoFieldRefs
+    FotoCustomizada: {
+      payload: Prisma.$FotoCustomizadaPayload<ExtArgs>
+      fields: Prisma.FotoCustomizadaFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.FotoFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoPayload> | null
+          args: Prisma.FotoCustomizadaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoCustomizadaPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.FotoFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoPayload>
+          args: Prisma.FotoCustomizadaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoCustomizadaPayload>
         }
         findFirst: {
-          args: Prisma.FotoFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoPayload> | null
+          args: Prisma.FotoCustomizadaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoCustomizadaPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.FotoFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoPayload>
+          args: Prisma.FotoCustomizadaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoCustomizadaPayload>
         }
         findMany: {
-          args: Prisma.FotoFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoPayload>[]
+          args: Prisma.FotoCustomizadaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoCustomizadaPayload>[]
         }
         create: {
-          args: Prisma.FotoCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoPayload>
+          args: Prisma.FotoCustomizadaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoCustomizadaPayload>
         }
         createMany: {
-          args: Prisma.FotoCreateManyArgs<ExtArgs>
+          args: Prisma.FotoCustomizadaCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.FotoCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoPayload>[]
+          args: Prisma.FotoCustomizadaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoCustomizadaPayload>[]
         }
         delete: {
-          args: Prisma.FotoDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoPayload>
+          args: Prisma.FotoCustomizadaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoCustomizadaPayload>
         }
         update: {
-          args: Prisma.FotoUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoPayload>
+          args: Prisma.FotoCustomizadaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoCustomizadaPayload>
         }
         deleteMany: {
-          args: Prisma.FotoDeleteManyArgs<ExtArgs>
+          args: Prisma.FotoCustomizadaDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.FotoUpdateManyArgs<ExtArgs>
+          args: Prisma.FotoCustomizadaUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.FotoUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoPayload>[]
+          args: Prisma.FotoCustomizadaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoCustomizadaPayload>[]
         }
         upsert: {
-          args: Prisma.FotoUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoPayload>
+          args: Prisma.FotoCustomizadaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoCustomizadaPayload>
         }
         aggregate: {
-          args: Prisma.FotoAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateFoto>
+          args: Prisma.FotoCustomizadaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFotoCustomizada>
         }
         groupBy: {
-          args: Prisma.FotoGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FotoGroupByOutputType>[]
+          args: Prisma.FotoCustomizadaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FotoCustomizadaGroupByOutputType>[]
         }
         count: {
-          args: Prisma.FotoCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.FotoCountAggregateOutputType> | number
+          args: Prisma.FotoCustomizadaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FotoCustomizadaCountAggregateOutputType> | number
+        }
+      }
+    }
+    FotoModelo: {
+      payload: Prisma.$FotoModeloPayload<ExtArgs>
+      fields: Prisma.FotoModeloFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FotoModeloFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoModeloPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FotoModeloFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoModeloPayload>
+        }
+        findFirst: {
+          args: Prisma.FotoModeloFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoModeloPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FotoModeloFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoModeloPayload>
+        }
+        findMany: {
+          args: Prisma.FotoModeloFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoModeloPayload>[]
+        }
+        create: {
+          args: Prisma.FotoModeloCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoModeloPayload>
+        }
+        createMany: {
+          args: Prisma.FotoModeloCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FotoModeloCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoModeloPayload>[]
+        }
+        delete: {
+          args: Prisma.FotoModeloDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoModeloPayload>
+        }
+        update: {
+          args: Prisma.FotoModeloUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoModeloPayload>
+        }
+        deleteMany: {
+          args: Prisma.FotoModeloDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FotoModeloUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FotoModeloUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoModeloPayload>[]
+        }
+        upsert: {
+          args: Prisma.FotoModeloUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FotoModeloPayload>
+        }
+        aggregate: {
+          args: Prisma.FotoModeloAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFotoModelo>
+        }
+        groupBy: {
+          args: Prisma.FotoModeloGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FotoModeloGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FotoModeloCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FotoModeloCountAggregateOutputType> | number
         }
       }
     }
@@ -757,22 +832,33 @@ export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeo
 export const CarroScalarFieldEnum = {
   id: 'id',
   NM_carro: 'NM_carro',
-  id_usuario: 'id_usuario'
+  id_usuario: 'id_usuario',
+  id_foto_customizada: 'id_foto_customizada',
+  id_foto_modelo: 'id_foto_modelo'
 } as const
 
 export type CarroScalarFieldEnum = (typeof CarroScalarFieldEnum)[keyof typeof CarroScalarFieldEnum]
 
 
-export const FotoScalarFieldEnum = {
+export const FotoCustomizadaScalarFieldEnum = {
   id: 'id',
   id_cloudinary: 'id_cloudinary',
   url: 'url',
-  tipo_origem: 'tipo_origem',
-  modelo_id: 'modelo_id',
   id_carro: 'id_carro'
 } as const
 
-export type FotoScalarFieldEnum = (typeof FotoScalarFieldEnum)[keyof typeof FotoScalarFieldEnum]
+export type FotoCustomizadaScalarFieldEnum = (typeof FotoCustomizadaScalarFieldEnum)[keyof typeof FotoCustomizadaScalarFieldEnum]
+
+
+export const FotoModeloScalarFieldEnum = {
+  id: 'id',
+  modelo_id: 'modelo_id',
+  nome: 'nome',
+  id_cloudinary: 'id_cloudinary',
+  url: 'url'
+} as const
+
+export type FotoModeloScalarFieldEnum = (typeof FotoModeloScalarFieldEnum)[keyof typeof FotoModeloScalarFieldEnum]
 
 
 export const SetupScalarFieldEnum = {
@@ -848,6 +934,20 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'ModeloFotoCarro'
+ */
+export type EnumModeloFotoCarroFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModeloFotoCarro'>
+    
+
+
+/**
+ * Reference to a field of type 'ModeloFotoCarro[]'
+ */
+export type ListEnumModeloFotoCarroFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModeloFotoCarro[]'>
     
 
 
@@ -961,7 +1061,8 @@ export type PrismaClientOptions = ({
 export type GlobalOmitConfig = {
   usuario?: Prisma.UsuarioOmit
   carro?: Prisma.CarroOmit
-  foto?: Prisma.FotoOmit
+  fotoCustomizada?: Prisma.FotoCustomizadaOmit
+  fotoModelo?: Prisma.FotoModeloOmit
   setup?: Prisma.SetupOmit
 }
 

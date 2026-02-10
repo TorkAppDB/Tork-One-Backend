@@ -28,10 +28,15 @@ export type Usuario = Prisma.UsuarioModel
  */
 export type Carro = Prisma.CarroModel
 /**
- * Model Foto
+ * Model FotoCustomizada
  * 
  */
-export type Foto = Prisma.FotoModel
+export type FotoCustomizada = Prisma.FotoCustomizadaModel
+/**
+ * Model FotoModelo
+ * 
+ */
+export type FotoModelo = Prisma.FotoModeloModel
 /**
  * Model Setup
  * 

@@ -1,6 +1,7 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsInt, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import { IsEnum, IsInt, IsNotEmpty, IsOptional, IsString } from "class-validator";
 import { Type } from "class-transformer";
+import { ModeloFotoCarro } from "src/generated/prisma/client";
 
 export class CreateCarroDto {
     @ApiProperty({
@@ -21,7 +22,7 @@ export class CreateCarroDto {
     id_usuario: number;
 
     @ApiProperty({
-        description: 'Foto do carro (opcional)',
+        description: 'Foto customizada do carro (upload de arquivo)',
         type: 'string',
         format: 'binary',
         required: false,
@@ -30,21 +31,14 @@ export class CreateCarroDto {
     foto?: any; 
 
     @ApiProperty({
-        description: 'Tipo de origem da foto (opcional)',
-        enum: ['customizada', 'modelo'],
-        example: 'modelo',
+        description: 'ID do modelo de foto pré-definido (ao invés de upload). Se fornecido, "foto" será ignorado.',
+        enum: ModeloFotoCarro,
+        example: ModeloFotoCarro.MODELO_FOGO,
         required: false,
     })
     @IsOptional()
-    @IsString()
-    tipo_origem?: string;
-
-    @ApiProperty({
-        description: 'ID do modelo da foto se tipo_origem=modelo (opcional)',
-        example: 'modelo-fogo',
-        required: false,
+    @IsEnum(ModeloFotoCarro, { 
+        message: 'modelo_id deve ser um dos valores: MODELO_FOGO, MODELO_RAIO, MODELO_VELOCIMETRO' 
     })
-    @IsOptional()
-    @IsString()
-    modelo_id?: string;
+    modelo_id?: ModeloFotoCarro;
 }

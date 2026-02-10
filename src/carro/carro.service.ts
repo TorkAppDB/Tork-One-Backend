@@ -13,27 +13,67 @@ export class CarroService {
 
   async create(data: CreateCarroDto, foto?: Express.Multer.File) {
     try {
-      let fotoData;
+      // Caso 1: Usuário selecionou modelo pré-definido
+      if (data.modelo_id) {
+        // Verificar se modelo existe
+        const fotoModelo = await this.prisma.fotoModelo.findUnique({
+          where: { modelo_id: data.modelo_id }
+        });
 
-      if (foto) {
-        const uploadResult = await this.cloudinaryService.uploadImage(foto, 'carros');
-        fotoData = {
-          url :uploadResult.secure_url,
-          id_cloudinary: uploadResult.public_id,
-          tipo_origem: data.tipo_origem || 'customizada', // Default: customizada
-          modelo_id: data.modelo_id || null,
-        };
+        if (!fotoModelo) {
+          throw new BadRequestException(`Modelo ${data.modelo_id} não encontrado`);
+        }
+
+        // Criar carro com referência ao modelo (SEM upload!)
+        const carroCriado = await this.prisma.carro.create({
+          data: {
+            NM_carro: data.NM_carro,
+            id_usuario: data.id_usuario,
+            id_foto_modelo: fotoModelo.id,
+          },
+          include: {
+            fotoModelo: true,
+            fotoCustomizada: true,
+          }
+        });
+
+        return carroCriado;
       }
 
-      // Cria o carro primeiro
+      // Caso 2: Usuário fez upload de foto customizada
+      if (foto) {
+        const uploadResult = await this.cloudinaryService.uploadImage(foto, 'carros');
+        
+        const carroCriado = await this.prisma.carro.create({
+          data: {
+            NM_carro: data.NM_carro,
+            id_usuario: data.id_usuario,
+            fotoCustomizada: {
+              create: {
+                url: uploadResult.secure_url,
+                id_cloudinary: uploadResult.public_id,
+              }
+            }
+          },
+          include: {
+            fotoModelo: true,
+            fotoCustomizada: true,
+          }
+        });
+
+        return carroCriado;
+      }
+
+      // Caso 3: Sem foto
       const carroCriado = await this.prisma.carro.create({
         data: {
           NM_carro: data.NM_carro,
           id_usuario: data.id_usuario,
-          foto: fotoData ? {
-            create: fotoData
-          } : undefined,
         },
+        include: {
+          fotoModelo: true,
+          fotoCustomizada: true,
+        }
       });
 
       return carroCriado;
@@ -46,74 +86,136 @@ export class CarroService {
     try{
       const carro = await this.prisma.carro.findUnique({
         where: {id},
-        include: { foto: true }
+        include: { 
+          fotoCustomizada: true,
+          fotoModelo: true,
+        }
       });
 
       if (!carro) {
         throw new HttpException(`Carro com id ${id} não encontrado`, 404);
       }
 
-      // Se a flag apagarFoto for true, remove a foto
-      if (updateCarroDto.apagarFoto && carro.foto) {
-        try{
-          await this.cloudinaryService.deleteFile(carro.foto.id_cloudinary);
-        } catch (cloudinaryError) {
-          console.warn('Erro ao deletar foto do Cloudinary:', cloudinaryError);
-        }
-        await this.prisma.foto.delete({ where: { id_carro: id } });
-        
-        // Remove apagarFoto, foto e metadados da foto do DTO
-        const { apagarFoto, foto, tipo_origem, modelo_id, ...dadosSemFlag } = updateCarroDto;
-        
-        const carroAtualizado = await this.prisma.carro.update({
-          where: {id},
-          data: dadosSemFlag,
-          include: { foto: true }
-        });
-        return carroAtualizado;
-      }
-
-      //apagando a foto antiga se houver uma nova foto
-      if (carro.foto && foto) {
-        try{
-          await this.cloudinaryService.deleteFile(carro.foto.id_cloudinary);
-        } catch (cloudinaryError) {
-          console.warn('Erro ao deletar foto antiga do Cloudinary:', cloudinaryError);
+      // Caso 1: Remover foto atual
+      if (updateCarroDto.apagarFoto) {
+        // Se tinha foto customizada, deletar do Cloudinary
+        if (carro.fotoCustomizada) {
+          try {
+            await this.cloudinaryService.deleteFile(carro.fotoCustomizada.id_cloudinary);
+          } catch (cloudinaryError) {
+            console.warn('Erro ao deletar foto do Cloudinary:', cloudinaryError);
+          }
+          await this.prisma.fotoCustomizada.delete({ 
+            where: { id: carro.fotoCustomizada.id } 
+          });
         }
         
-        await this.prisma.foto.delete({ where: { id_carro: id } });
-      }
-
-      //fazendo upload da nova foto
-      if (foto) {
-        const uploadResult = await this.cloudinaryService.uploadImage(foto, 'carros');
-        const { apagarFoto, foto: fotoField, tipo_origem, modelo_id, ...dadosSemFlag } = updateCarroDto;
+        // Remover campos de foto do DTO
+        const { apagarFoto, foto: fotoField, modelo_id, ...dadosSemFlag } = updateCarroDto;
+        
         const carroAtualizado = await this.prisma.carro.update({
           where: {id},
           data: {
             ...dadosSemFlag,
-            foto: {
-              create: {
-                id_cloudinary: uploadResult.public_id,
-                url: uploadResult.secure_url,
-                tipo_origem: updateCarroDto.tipo_origem || 'customizada',
-                modelo_id: updateCarroDto.modelo_id || null,
-              }
-            }
+            id_foto_modelo: null,
+            id_foto_customizada: null,
           },
-          include: { foto: true }
-        });
-        return carroAtualizado;
-      } else {
-        // Atualiza apenas os dados do carro, sem foto
-        const { apagarFoto, foto, tipo_origem, modelo_id, ...dadosSemFlag } = updateCarroDto;
-        const carroAtualizado = await this.prisma.carro.update({
-          where: {id},
-          data: dadosSemFlag,
-          include: { foto: true }
+          include: { 
+            fotoCustomizada: true,
+            fotoModelo: true,
+          }
         });
         return carroAtualizado;
       }
+
+      // Caso 2: Trocar para modelo pré-definido
+      if (updateCarroDto.modelo_id) {
+        // Verificar se modelo existe
+        const fotoModelo = await this.prisma.fotoModelo.findUnique({
+          where: { modelo_id: updateCarroDto.modelo_id }
+        });
+
+        if (!fotoModelo) {
+          throw new BadRequestException(`Modelo ${updateCarroDto.modelo_id} não encontrado`);
+        }
+
+        // Deletar foto customizada antiga se existir
+        if (carro.fotoCustomizada) {
+          try {
+            await this.cloudinaryService.deleteFile(carro.fotoCustomizada.id_cloudinary);
+          } catch (cloudinaryError) {
+            console.warn('Erro ao deletar foto antiga do Cloudinary:', cloudinaryError);
+          }
+          await this.prisma.fotoCustomizada.delete({ 
+            where: { id: carro.fotoCustomizada.id } 
+          });
+        }
+
+        const { apagarFoto, foto: fotoField, modelo_id, ...dadosSemFlag } = updateCarroDto;
+        
+        const carroAtualizado = await this.prisma.carro.update({
+          where: {id},
+          data: {
+            ...dadosSemFlag,
+            id_foto_modelo: fotoModelo.id,
+            id_foto_customizada: null,
+          },
+          include: { 
+            fotoCustomizada: true,
+            fotoModelo: true,
+          }
+        });
+        return carroAtualizado;
+      }
+
+      // Caso 3: Upload de nova foto customizada
+      if (foto) {
+        // Deletar foto customizada antiga se existir
+        if (carro.fotoCustomizada) {
+          try {
+            await this.cloudinaryService.deleteFile(carro.fotoCustomizada.id_cloudinary);
+          } catch (cloudinaryError) {
+            console.warn('Erro ao deletar foto antiga do Cloudinary:', cloudinaryError);
+          }
+          await this.prisma.fotoCustomizada.delete({ 
+            where: { id: carro.fotoCustomizada.id } 
+          });
+        }
+
+        const uploadResult = await this.cloudinaryService.uploadImage(foto, 'carros');
+        const { apagarFoto, foto: fotoField, modelo_id, ...dadosSemFlag } = updateCarroDto;
+        
+        const carroAtualizado = await this.prisma.carro.update({
+          where: {id},
+          data: {
+            ...dadosSemFlag,
+            id_foto_modelo: null,
+            fotoCustomizada: {
+              create: {
+                id_cloudinary: uploadResult.public_id,
+                url: uploadResult.secure_url,
+              }
+            }
+          },
+          include: { 
+            fotoCustomizada: true,
+            fotoModelo: true,
+          }
+        });
+        return carroAtualizado;
+      }
+
+      // Caso 4: Atualizar apenas dados do carro, sem mexer em foto
+      const { apagarFoto, foto: fotoField, modelo_id, ...dadosSemFlag } = updateCarroDto;
+      const carroAtualizado = await this.prisma.carro.update({
+        where: {id},
+        data: dadosSemFlag,
+        include: { 
+          fotoCustomizada: true,
+          fotoModelo: true,
+        }
+      });
+      return carroAtualizado;
     } catch (error) {
       console.error('Erro ao atualizar o carro:', error);
       throw new BadRequestException('Erro ao atualizar o carro: ' + error.message);
@@ -122,7 +224,10 @@ export class CarroService {
 
   async findAll() {
     const carros = await this.prisma.carro.findMany({
-      include: { foto: true }
+      include: { 
+        fotoCustomizada: true,
+        fotoModelo: true,
+      }
     });
     if (!carros || carros.length === 0) {
       throw new HttpException('Nenhum carro encontrado', 404);
@@ -133,7 +238,10 @@ export class CarroService {
   async findByUsuario(id_usuario: number) {
     const carros = await this.prisma.carro.findMany({ 
       where: { id_usuario },
-      include: { foto: true }
+      include: { 
+        fotoCustomizada: true,
+        fotoModelo: true,
+      }
     });
     return carros; // Retorna array vazio se não houver carros, sem lançar erro
   }
@@ -142,7 +250,10 @@ export class CarroService {
   async findOne(id: number) {
     const carro = await this.prisma.carro.findUnique({ 
       where: {id},
-      include: { foto: true }
+      include: { 
+        fotoCustomizada: true,
+        fotoModelo: true,
+      }
     });
     if (!carro) {
       throw new HttpException(`Carro com id ${id} não encontrado`, 404);
@@ -168,31 +279,48 @@ export class CarroService {
   async removerFotoCarro(carroId: number) {
     const carro = await this.prisma.carro.findUnique({ 
       where: { id: carroId },
-      include: { foto: true }
+      include: { 
+        fotoCustomizada: true,
+        fotoModelo: true,
+      }
     });
     
     if (!carro) {
       throw new HttpException(`Carro com id ${carroId} não encontrado`, 404);
     }
 
-    if (!carro.foto) {
+    if (!carro.fotoCustomizada && !carro.fotoModelo) {
       throw new HttpException(`Carro não possui foto para remover`, 400);
     }
 
-    // Deleta do Cloudinary
-    try {
-      await this.cloudinaryService.deleteFile(carro.foto.id_cloudinary);
-    } catch (error) {
-      console.error('Erro ao deletar foto do Cloudinary:', error);
+    // Se tem foto customizada, deletar do Cloudinary
+    if (carro.fotoCustomizada) {
+      try {
+        await this.cloudinaryService.deleteFile(carro.fotoCustomizada.id_cloudinary);
+      } catch (error) {
+        console.error('Erro ao deletar foto do Cloudinary:', error);
+      }
+      await this.prisma.fotoCustomizada.delete({ 
+        where: { id: carro.fotoCustomizada.id } 
+      });
     }
 
-    // Deleta do banco (automaticamente remove a relação)
-    await this.prisma.foto.delete({ where: { id: carro.foto.id } });
+    // Atualizar carro removendo referências às fotos
+    await this.prisma.carro.update({
+      where: { id: carroId },
+      data: {
+        id_foto_customizada: null,
+        id_foto_modelo: null,
+      }
+    });
 
     // Retorna o carro atualizado sem foto
     return this.prisma.carro.findUnique({
       where: { id: carroId },
-      include: { foto: true },
+      include: { 
+        fotoCustomizada: true,
+        fotoModelo: true,
+      },
     });
   }
 }
