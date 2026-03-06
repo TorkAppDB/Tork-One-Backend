@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from '../models.js'
-export type * from './prismaNamespace.js'
+export type * from '../models'
+export type * from './prismaNamespace'
 
 export const Decimal = runtime.Decimal
 
@@ -90,7 +90,6 @@ export const CarroScalarFieldEnum = {
   id: 'id',
   NM_carro: 'NM_carro',
   id_usuario: 'id_usuario',
-  id_foto_customizada: 'id_foto_customizada',
   id_foto_modelo: 'id_foto_modelo'
 } as const
 
@@ -121,9 +120,9 @@ export type FotoModeloScalarFieldEnum = (typeof FotoModeloScalarFieldEnum)[keyof
 export const SetupScalarFieldEnum = {
   id: 'id',
   NM_setup: 'NM_setup',
-  map_piggyback: 'map_piggyback',
   map_pedalchip: 'map_pedalchip',
-  id_usuario: 'id_usuario'
+  id_usuario: 'id_usuario',
+  map_piggyback: 'map_piggyback'
 } as const
 
 export type SetupScalarFieldEnum = (typeof SetupScalarFieldEnum)[keyof typeof SetupScalarFieldEnum]

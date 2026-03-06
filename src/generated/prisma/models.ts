@@ -8,9 +8,9 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Usuario.js'
-export type * from './models/Carro.js'
-export type * from './models/FotoCustomizada.js'
-export type * from './models/FotoModelo.js'
-export type * from './models/Setup.js'
-export type * from './commonInputTypes.js'
+export type * from './models/Usuario'
+export type * from './models/Carro'
+export type * from './models/FotoCustomizada'
+export type * from './models/FotoModelo'
+export type * from './models/Setup'
+export type * from './commonInputTypes'

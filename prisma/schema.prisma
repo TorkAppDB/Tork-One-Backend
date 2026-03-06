@@ -1,12 +1,6 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
   moduleFormat = "cjs"
 }
 
@@ -15,61 +9,53 @@ datasource db {
 }
 
 model Usuario {
-  id                  Int         @id @default(autoincrement())
-  NM_cliente          String      
-  email               String      @unique
+  id                  Int     @id @default(autoincrement())
+  NM_cliente          String
+  email               String  @unique
   hash_senha          String?
   token_esqueci_senha String?
-  ativo               Boolean     @default(false)
-
+  ativo               Boolean @default(false)
   carros              Carro[]
   setups              Setup[]
-
 }
 
 model Carro {
-  id                  Int               @id @default(autoincrement())
+  id                  Int              @id @default(autoincrement())
   NM_carro            String
   id_usuario          Int
-  id_foto_customizada Int?              @unique
   id_foto_modelo      Int?
-
-  usuario             Usuario           @relation(fields: [id_usuario], references: [id])
-  fotoCustomizada     FotoCustomizada?  
-  fotoModelo          FotoModelo?       @relation(fields: [id_foto_modelo], references: [id])
+  
+  fotoModelo          FotoModelo?      @relation(fields: [id_foto_modelo], references: [id])
+  usuario             Usuario          @relation(fields: [id_usuario], references: [id])
+  fotoCustomizada     FotoCustomizada?
 }
 
 model FotoCustomizada {
-  id            Int         @id @default(autoincrement())
+  id            Int    @id @default(autoincrement())
   id_cloudinary String
   url           String
-  id_carro      Int         @unique
- 
-  carro         Carro       @relation(fields: [id_carro], references: [id], onDelete: Cascade)
+  id_carro      Int    @unique
+  carro         Carro  @relation(fields: [id_carro], references: [id], onDelete: Cascade)
 }
 
 model FotoModelo {
-  id            Int              @id @default(autoincrement())
-  modelo_id     ModeloFotoCarro  @unique  // ENUM com valores fixos
-  nome          String           // 'Chamas', 'Raio', 'Velocímetro'
+  id            Int             @id @default(autoincrement())
+  modelo_id     ModeloFotoCarro @unique
+  nome          String
   id_cloudinary String
   url           String
-  
   carros        Carro[]
 }
 
 model Setup {
   id            Int     @id @default(autoincrement())
   NM_setup      String
-  map_piggyback Int
   map_pedalchip Int
   id_usuario    Int
-
-  usuario Usuario @relation(fields: [id_usuario], references: [id])
-  
+  map_piggyback Int
+  usuario       Usuario @relation(fields: [id_usuario], references: [id])
 }
 
-// ENUMS
 enum ModeloFotoCarro {
   MODELO_FOGO
   MODELO_RAIO
