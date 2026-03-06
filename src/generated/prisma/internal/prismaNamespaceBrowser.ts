@@ -53,7 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Usuario: 'Usuario',
   Carro: 'Carro',
-  Foto: 'Foto',
+  FotoCustomizada: 'FotoCustomizada',
+  FotoModelo: 'FotoModelo',
   Setup: 'Setup'
 } as const
 
@@ -77,7 +78,9 @@ export const UsuarioScalarFieldEnum = {
   id: 'id',
   NM_cliente: 'NM_cliente',
   email: 'email',
-  hash_senha: 'hash_senha'
+  hash_senha: 'hash_senha',
+  token_esqueci_senha: 'token_esqueci_senha',
+  ativo: 'ativo'
 } as const
 
 export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
@@ -87,19 +90,32 @@ export const CarroScalarFieldEnum = {
   id: 'id',
   NM_carro: 'NM_carro',
   id_usuario: 'id_usuario',
-  id_foto: 'id_foto'
+  id_foto_customizada: 'id_foto_customizada',
+  id_foto_modelo: 'id_foto_modelo'
 } as const
 
 export type CarroScalarFieldEnum = (typeof CarroScalarFieldEnum)[keyof typeof CarroScalarFieldEnum]
 
 
-export const FotoScalarFieldEnum = {
+export const FotoCustomizadaScalarFieldEnum = {
   id: 'id',
+  id_cloudinary: 'id_cloudinary',
+  url: 'url',
+  id_carro: 'id_carro'
+} as const
+
+export type FotoCustomizadaScalarFieldEnum = (typeof FotoCustomizadaScalarFieldEnum)[keyof typeof FotoCustomizadaScalarFieldEnum]
+
+
+export const FotoModeloScalarFieldEnum = {
+  id: 'id',
+  modelo_id: 'modelo_id',
+  nome: 'nome',
   id_cloudinary: 'id_cloudinary',
   url: 'url'
 } as const
 
-export type FotoScalarFieldEnum = (typeof FotoScalarFieldEnum)[keyof typeof FotoScalarFieldEnum]
+export type FotoModeloScalarFieldEnum = (typeof FotoModeloScalarFieldEnum)[keyof typeof FotoModeloScalarFieldEnum]
 
 
 export const SetupScalarFieldEnum = {
@@ -127,4 +143,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

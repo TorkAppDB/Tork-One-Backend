@@ -28,12 +28,14 @@ export type AggregateSetup = {
 
 export type SetupAvgAggregateOutputType = {
   id: number | null
+  map_piggyback: number | null
   map_pedalchip: number | null
   id_usuario: number | null
 }
 
 export type SetupSumAggregateOutputType = {
   id: number | null
+  map_piggyback: number | null
   map_pedalchip: number | null
   id_usuario: number | null
 }
@@ -41,7 +43,7 @@ export type SetupSumAggregateOutputType = {
 export type SetupMinAggregateOutputType = {
   id: number | null
   NM_setup: string | null
-  map_piggyback: string | null
+  map_piggyback: number | null
   map_pedalchip: number | null
   id_usuario: number | null
 }
@@ -49,7 +51,7 @@ export type SetupMinAggregateOutputType = {
 export type SetupMaxAggregateOutputType = {
   id: number | null
   NM_setup: string | null
-  map_piggyback: string | null
+  map_piggyback: number | null
   map_pedalchip: number | null
   id_usuario: number | null
 }
@@ -66,12 +68,14 @@ export type SetupCountAggregateOutputType = {
 
 export type SetupAvgAggregateInputType = {
   id?: true
+  map_piggyback?: true
   map_pedalchip?: true
   id_usuario?: true
 }
 
 export type SetupSumAggregateInputType = {
   id?: true
+  map_piggyback?: true
   map_pedalchip?: true
   id_usuario?: true
 }
@@ -190,7 +194,7 @@ export type SetupGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type SetupGroupByOutputType = {
   id: number
   NM_setup: string
-  map_piggyback: string
+  map_piggyback: number
   map_pedalchip: number
   id_usuario: number
   _count: SetupCountAggregateOutputType | null
@@ -221,7 +225,7 @@ export type SetupWhereInput = {
   NOT?: Prisma.SetupWhereInput | Prisma.SetupWhereInput[]
   id?: Prisma.IntFilter<"Setup"> | number
   NM_setup?: Prisma.StringFilter<"Setup"> | string
-  map_piggyback?: Prisma.StringFilter<"Setup"> | string
+  map_piggyback?: Prisma.IntFilter<"Setup"> | number
   map_pedalchip?: Prisma.IntFilter<"Setup"> | number
   id_usuario?: Prisma.IntFilter<"Setup"> | number
   usuario?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
@@ -242,7 +246,7 @@ export type SetupWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SetupWhereInput[]
   NOT?: Prisma.SetupWhereInput | Prisma.SetupWhereInput[]
   NM_setup?: Prisma.StringFilter<"Setup"> | string
-  map_piggyback?: Prisma.StringFilter<"Setup"> | string
+  map_piggyback?: Prisma.IntFilter<"Setup"> | number
   map_pedalchip?: Prisma.IntFilter<"Setup"> | number
   id_usuario?: Prisma.IntFilter<"Setup"> | number
   usuario?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
@@ -267,14 +271,14 @@ export type SetupScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SetupScalarWhereWithAggregatesInput | Prisma.SetupScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Setup"> | number
   NM_setup?: Prisma.StringWithAggregatesFilter<"Setup"> | string
-  map_piggyback?: Prisma.StringWithAggregatesFilter<"Setup"> | string
+  map_piggyback?: Prisma.IntWithAggregatesFilter<"Setup"> | number
   map_pedalchip?: Prisma.IntWithAggregatesFilter<"Setup"> | number
   id_usuario?: Prisma.IntWithAggregatesFilter<"Setup"> | number
 }
 
 export type SetupCreateInput = {
   NM_setup: string
-  map_piggyback: string
+  map_piggyback: number
   map_pedalchip: number
   usuario: Prisma.UsuarioCreateNestedOneWithoutSetupsInput
 }
@@ -282,14 +286,14 @@ export type SetupCreateInput = {
 export type SetupUncheckedCreateInput = {
   id?: number
   NM_setup: string
-  map_piggyback: string
+  map_piggyback: number
   map_pedalchip: number
   id_usuario: number
 }
 
 export type SetupUpdateInput = {
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
-  map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
+  map_piggyback?: Prisma.IntFieldUpdateOperationsInput | number
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
   usuario?: Prisma.UsuarioUpdateOneRequiredWithoutSetupsNestedInput
 }
@@ -297,7 +301,7 @@ export type SetupUpdateInput = {
 export type SetupUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
-  map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
+  map_piggyback?: Prisma.IntFieldUpdateOperationsInput | number
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
   id_usuario?: Prisma.IntFieldUpdateOperationsInput | number
 }
@@ -305,21 +309,21 @@ export type SetupUncheckedUpdateInput = {
 export type SetupCreateManyInput = {
   id?: number
   NM_setup: string
-  map_piggyback: string
+  map_piggyback: number
   map_pedalchip: number
   id_usuario: number
 }
 
 export type SetupUpdateManyMutationInput = {
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
-  map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
+  map_piggyback?: Prisma.IntFieldUpdateOperationsInput | number
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SetupUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
-  map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
+  map_piggyback?: Prisma.IntFieldUpdateOperationsInput | number
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
   id_usuario?: Prisma.IntFieldUpdateOperationsInput | number
 }
@@ -344,6 +348,7 @@ export type SetupCountOrderByAggregateInput = {
 
 export type SetupAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  map_piggyback?: Prisma.SortOrder
   map_pedalchip?: Prisma.SortOrder
   id_usuario?: Prisma.SortOrder
 }
@@ -366,6 +371,7 @@ export type SetupMinOrderByAggregateInput = {
 
 export type SetupSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  map_piggyback?: Prisma.SortOrder
   map_pedalchip?: Prisma.SortOrder
   id_usuario?: Prisma.SortOrder
 }
@@ -414,14 +420,14 @@ export type SetupUncheckedUpdateManyWithoutUsuarioNestedInput = {
 
 export type SetupCreateWithoutUsuarioInput = {
   NM_setup: string
-  map_piggyback: string
+  map_piggyback: number
   map_pedalchip: number
 }
 
 export type SetupUncheckedCreateWithoutUsuarioInput = {
   id?: number
   NM_setup: string
-  map_piggyback: string
+  map_piggyback: number
   map_pedalchip: number
 }
 
@@ -457,7 +463,7 @@ export type SetupScalarWhereInput = {
   NOT?: Prisma.SetupScalarWhereInput | Prisma.SetupScalarWhereInput[]
   id?: Prisma.IntFilter<"Setup"> | number
   NM_setup?: Prisma.StringFilter<"Setup"> | string
-  map_piggyback?: Prisma.StringFilter<"Setup"> | string
+  map_piggyback?: Prisma.IntFilter<"Setup"> | number
   map_pedalchip?: Prisma.IntFilter<"Setup"> | number
   id_usuario?: Prisma.IntFilter<"Setup"> | number
 }
@@ -465,27 +471,27 @@ export type SetupScalarWhereInput = {
 export type SetupCreateManyUsuarioInput = {
   id?: number
   NM_setup: string
-  map_piggyback: string
+  map_piggyback: number
   map_pedalchip: number
 }
 
 export type SetupUpdateWithoutUsuarioInput = {
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
-  map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
+  map_piggyback?: Prisma.IntFieldUpdateOperationsInput | number
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SetupUncheckedUpdateWithoutUsuarioInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
-  map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
+  map_piggyback?: Prisma.IntFieldUpdateOperationsInput | number
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type SetupUncheckedUpdateManyWithoutUsuarioInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_setup?: Prisma.StringFieldUpdateOperationsInput | string
-  map_piggyback?: Prisma.StringFieldUpdateOperationsInput | string
+  map_piggyback?: Prisma.IntFieldUpdateOperationsInput | number
   map_pedalchip?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -545,7 +551,7 @@ export type $SetupPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     NM_setup: string
-    map_piggyback: string
+    map_piggyback: number
     map_pedalchip: number
     id_usuario: number
   }, ExtArgs["result"]["setup"]>
@@ -974,7 +980,7 @@ export interface Prisma__SetupClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface SetupFieldRefs {
   readonly id: Prisma.FieldRef<"Setup", 'Int'>
   readonly NM_setup: Prisma.FieldRef<"Setup", 'String'>
-  readonly map_piggyback: Prisma.FieldRef<"Setup", 'String'>
+  readonly map_piggyback: Prisma.FieldRef<"Setup", 'Int'>
   readonly map_pedalchip: Prisma.FieldRef<"Setup", 'Int'>
   readonly id_usuario: Prisma.FieldRef<"Setup", 'Int'>
 }

@@ -1,0 +1,125 @@
+import { Body, Controller, Param, Patch, Post, UseGuards, Request, HttpCode, HttpStatus, Query, Res, Get } from "@nestjs/common";
+import { AuthService } from "./auth.service";
+import { ApiOperation, ApiBody, ApiResponse, ApiParam } from "@nestjs/swagger";
+import { EnviarTokenDto, NovaSenhaDto, ValidarTokenDto } from "./dto/esqueceu-senha.dto";
+import { AtualizarPerfilDto } from "./dto/atualizar-perfil.dto";
+import { AtualizarSenhaPerfilDto } from "./dto/atualizar-perfil.dto";
+import { LoginDto } from './dto/login.dto';
+import { LocalAuthGuard } from './guards/local.authGuard';
+import { ConcluirCadastroDto, PreCadastroDto } from "./dto/cadastro.dto";
+import type { Response } from 'express'
+
+@Controller('auth')
+export class AuthController {
+    constructor(private readonly authService: AuthService) {}
+
+    @Get('redirect-expo') // Rota do Trampolim
+    async redirectExpo(@Query('token') token: string, @Res() res: Response) {
+    //Quando for pra testar no aplicativo, mudar o link para `exp://${meuIp}:8081/--/cadastro2?token=${token}`
+    //E em produção, apenas passar a rota por meio do nome do aplicativo . Ex: torkone/cadastro2
+    const meuIp = process.env.IP_LOCAL; // Substitua pelo seu IP local
+    const expoUrl = `exp://${meuIp}:8081/--/cadastro2?token=${token}`;
+
+    // Faz o redirecionamento (Status 302)
+    return res.redirect(expoUrl);
+  }
+
+    @Post('pre-cadastro')
+    @ApiOperation({ 
+        summary: 'Inicia o cadastro ', 
+        description: 'Cria o usuário inativo e envia email com Deep Link.' 
+    })
+    @ApiResponse({ status: 201, description: 'Link de confirmação enviado.' })
+    @ApiResponse({ status: 400, description: 'Usuário já existe e está ativo.' })
+    async preCadastro(@Body() dto: PreCadastroDto) {
+        // O service espera { nome, email }, o DTO garante isso.
+        return await this.authService.preRegister(dto);
+    }
+
+    @Post('concluir-cadastro')
+    @HttpCode(HttpStatus.OK) // Retorna 200 em vez de 201, pois é uma "finalização"
+    @ApiOperation({ 
+        summary: 'Finaliza o cadastro', 
+        description: 'Recebe o token do Deep Link e a senha para ativar a conta.' 
+    })
+    @ApiResponse({ status: 200, description: 'Conta ativada com sucesso.' })
+    @ApiResponse({ status: 400, description: 'Token inválido ou expirado.' })
+    async concluirCadastro(@Body() dto: ConcluirCadastroDto) {
+        // O service espera { token, senha_nova }
+        return await this.authService.completeRegister({ 
+            token: dto.token, 
+            senha_nova: dto.senha
+        });
+    }    
+
+    @UseGuards(LocalAuthGuard)
+    @Post('login')
+    @ApiOperation({ summary: 'Autentica o usuário e retorna um token JWT' })
+    @ApiBody({ type: LoginDto }) // Mostra os campos no Swagger
+    login(@Request() req) {
+        return this.authService.login(req.user);
+    }
+
+    @ApiOperation({
+        summary: 'Recuperação de senha',
+        description: 'Envia um código de recuperação para o email do usuário',
+    })
+    @ApiBody({ type: EnviarTokenDto })
+    @ApiResponse({ status: 200, description: 'Código enviado com sucesso' })
+    @ApiResponse({ status: 404, description: 'Email não encontrado' })
+    @Post('esqueci-senha/enviar-token')
+    async forgotPassword(@Body() data: EnviarTokenDto) {
+        return await this.authService.enviarToken(data.email);
+    }
+
+    @ApiOperation({
+        summary: 'Validar código de recuperação de senha',
+        description: 'Verifica se o código recebido por email é válido',
+    })
+    @ApiBody({ type: ValidarTokenDto })
+    @ApiResponse({ status: 200, description: 'Código válido' })
+    @ApiResponse({ status: 400, description: 'Código inválido' })
+    @Post('esqueci-senha/validar-token')
+    async validarToken(@Body() data: ValidarTokenDto) {
+        return await this.authService.validarToken(data.email, data.token);
+    }
+
+    @ApiOperation({
+        summary: 'Alterar senha após validação do código',
+        description: 'Define uma nova senha para o usuário usando o código recebido',
+    })
+    @ApiParam({ name: 'token', type: 'string', description: 'Token de recuperação' })
+    @ApiBody({ type: NovaSenhaDto })
+    @ApiResponse({ status: 200, description: 'Senha alterada com sucesso' })
+    @ApiResponse({ status: 400, description: 'Token inválido ou expirado' })
+    @Patch('esqueci-senha/recuperar-senha/:token')
+    async alterarSenha(@Param('token') token: string, @Body() data: NovaSenhaDto) {
+        return await this.authService.atualizarSenha(token, data);
+    }
+
+    @ApiOperation({
+        summary: 'Alterar senha no perfil',
+        description: 'Altera a senha do usuário autenticado usando o email',
+    })
+    @ApiBody({ type: AtualizarSenhaPerfilDto })
+    @ApiResponse({ status: 200, description: 'Senha alterada com sucesso' })
+    @ApiResponse({ status: 400, description: 'Dados inválidos' })
+    @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
+    @Patch('perfil/atualizar-senha')
+    async alterarSenhaPerfil(@Body() data: AtualizarSenhaPerfilDto) {
+        return await this.authService.alterarSenhaPerfil(data);
+    }
+
+    @ApiOperation({
+        summary: 'Alterar dados do perfil',
+        description: 'Altera nome e email do usuário autenticado',
+    })
+    @ApiBody({ type: AtualizarPerfilDto })
+    @ApiResponse({ status: 200, description: 'Perfil atualizado com sucesso' })
+    @ApiResponse({ status: 400, description: 'Dados inválidos ou email já em uso' })
+    @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
+    @Patch('perfil/atualizar-dados')
+    async alterarPerfil(@Body() data: AtualizarPerfilDto) {
+        return await this.authService.alterarPerfil(data);
+    }
+}

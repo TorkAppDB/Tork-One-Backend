@@ -15,42 +15,63 @@ datasource db {
 }
 
 model Usuario {
-  id          Int         @id @default(autoincrement())
-  NM_cliente  String      
-  email       String      @unique
-  hash_senha  String
+  id                  Int         @id @default(autoincrement())
+  NM_cliente          String      
+  email               String      @unique
+  hash_senha          String?
+  token_esqueci_senha String?
+  ativo               Boolean     @default(false)
 
-  carros      Carro[]
-  setups      Setup[]
+  carros              Carro[]
+  setups              Setup[]
 
 }
 
 model Carro {
-  id          Int         @id @default(autoincrement())
-  NM_carro    String
-  id_usuario  Int
-  id_foto     Int     @unique
+  id                  Int               @id @default(autoincrement())
+  NM_carro            String
+  id_usuario          Int
+  id_foto_customizada Int?              @unique
+  id_foto_modelo      Int?
 
-  usuario     Usuario @relation(fields: [id_usuario], references: [id])
-  foto        Foto?   @relation(fields: [id_foto], references: [id])
-
+  usuario             Usuario           @relation(fields: [id_usuario], references: [id])
+  fotoCustomizada     FotoCustomizada?  
+  fotoModelo          FotoModelo?       @relation(fields: [id_foto_modelo], references: [id])
 }
 
-model Foto {
+model FotoCustomizada {
   id            Int         @id @default(autoincrement())
-  id_cloudinary Int
+  id_cloudinary String
   url           String
+  id_carro      Int         @unique
+ 
+  carro         Carro       @relation(fields: [id_carro], references: [id], onDelete: Cascade)
+}
 
-  carro         Carro?
+model FotoModelo {
+  id            Int              @id @default(autoincrement())
+  modelo_id     ModeloFotoCarro  @unique  // ENUM com valores fixos
+  nome          String           // 'Chamas', 'Raio', 'Velocímetro'
+  id_cloudinary String
+  url           String
+  
+  carros        Carro[]
 }
 
 model Setup {
   id            Int     @id @default(autoincrement())
   NM_setup      String
-  map_piggyback String
+  map_piggyback Int
   map_pedalchip Int
   id_usuario    Int
 
   usuario Usuario @relation(fields: [id_usuario], references: [id])
   
+}
+
+// ENUMS
+enum ModeloFotoCarro {
+  MODELO_FOGO
+  MODELO_RAIO
+  MODELO_VELOCIMETRO
 }

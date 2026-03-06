@@ -39,6 +39,8 @@ export type UsuarioMinAggregateOutputType = {
   NM_cliente: string | null
   email: string | null
   hash_senha: string | null
+  token_esqueci_senha: string | null
+  ativo: boolean | null
 }
 
 export type UsuarioMaxAggregateOutputType = {
@@ -46,6 +48,8 @@ export type UsuarioMaxAggregateOutputType = {
   NM_cliente: string | null
   email: string | null
   hash_senha: string | null
+  token_esqueci_senha: string | null
+  ativo: boolean | null
 }
 
 export type UsuarioCountAggregateOutputType = {
@@ -53,6 +57,8 @@ export type UsuarioCountAggregateOutputType = {
   NM_cliente: number
   email: number
   hash_senha: number
+  token_esqueci_senha: number
+  ativo: number
   _all: number
 }
 
@@ -70,6 +76,8 @@ export type UsuarioMinAggregateInputType = {
   NM_cliente?: true
   email?: true
   hash_senha?: true
+  token_esqueci_senha?: true
+  ativo?: true
 }
 
 export type UsuarioMaxAggregateInputType = {
@@ -77,6 +85,8 @@ export type UsuarioMaxAggregateInputType = {
   NM_cliente?: true
   email?: true
   hash_senha?: true
+  token_esqueci_senha?: true
+  ativo?: true
 }
 
 export type UsuarioCountAggregateInputType = {
@@ -84,6 +94,8 @@ export type UsuarioCountAggregateInputType = {
   NM_cliente?: true
   email?: true
   hash_senha?: true
+  token_esqueci_senha?: true
+  ativo?: true
   _all?: true
 }
 
@@ -177,7 +189,9 @@ export type UsuarioGroupByOutputType = {
   id: number
   NM_cliente: string
   email: string
-  hash_senha: string
+  hash_senha: string | null
+  token_esqueci_senha: string | null
+  ativo: boolean
   _count: UsuarioCountAggregateOutputType | null
   _avg: UsuarioAvgAggregateOutputType | null
   _sum: UsuarioSumAggregateOutputType | null
@@ -207,7 +221,9 @@ export type UsuarioWhereInput = {
   id?: Prisma.IntFilter<"Usuario"> | number
   NM_cliente?: Prisma.StringFilter<"Usuario"> | string
   email?: Prisma.StringFilter<"Usuario"> | string
-  hash_senha?: Prisma.StringFilter<"Usuario"> | string
+  hash_senha?: Prisma.StringNullableFilter<"Usuario"> | string | null
+  token_esqueci_senha?: Prisma.StringNullableFilter<"Usuario"> | string | null
+  ativo?: Prisma.BoolFilter<"Usuario"> | boolean
   carros?: Prisma.CarroListRelationFilter
   setups?: Prisma.SetupListRelationFilter
 }
@@ -216,7 +232,9 @@ export type UsuarioOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   NM_cliente?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  hash_senha?: Prisma.SortOrder
+  hash_senha?: Prisma.SortOrderInput | Prisma.SortOrder
+  token_esqueci_senha?: Prisma.SortOrderInput | Prisma.SortOrder
+  ativo?: Prisma.SortOrder
   carros?: Prisma.CarroOrderByRelationAggregateInput
   setups?: Prisma.SetupOrderByRelationAggregateInput
 }
@@ -228,7 +246,9 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.UsuarioWhereInput[]
   NOT?: Prisma.UsuarioWhereInput | Prisma.UsuarioWhereInput[]
   NM_cliente?: Prisma.StringFilter<"Usuario"> | string
-  hash_senha?: Prisma.StringFilter<"Usuario"> | string
+  hash_senha?: Prisma.StringNullableFilter<"Usuario"> | string | null
+  token_esqueci_senha?: Prisma.StringNullableFilter<"Usuario"> | string | null
+  ativo?: Prisma.BoolFilter<"Usuario"> | boolean
   carros?: Prisma.CarroListRelationFilter
   setups?: Prisma.SetupListRelationFilter
 }, "id" | "email">
@@ -237,7 +257,9 @@ export type UsuarioOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   NM_cliente?: Prisma.SortOrder
   email?: Prisma.SortOrder
-  hash_senha?: Prisma.SortOrder
+  hash_senha?: Prisma.SortOrderInput | Prisma.SortOrder
+  token_esqueci_senha?: Prisma.SortOrderInput | Prisma.SortOrder
+  ativo?: Prisma.SortOrder
   _count?: Prisma.UsuarioCountOrderByAggregateInput
   _avg?: Prisma.UsuarioAvgOrderByAggregateInput
   _max?: Prisma.UsuarioMaxOrderByAggregateInput
@@ -252,13 +274,17 @@ export type UsuarioScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Usuario"> | number
   NM_cliente?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   email?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
-  hash_senha?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
+  hash_senha?: Prisma.StringNullableWithAggregatesFilter<"Usuario"> | string | null
+  token_esqueci_senha?: Prisma.StringNullableWithAggregatesFilter<"Usuario"> | string | null
+  ativo?: Prisma.BoolWithAggregatesFilter<"Usuario"> | boolean
 }
 
 export type UsuarioCreateInput = {
   NM_cliente: string
   email: string
-  hash_senha: string
+  hash_senha?: string | null
+  token_esqueci_senha?: string | null
+  ativo?: boolean
   carros?: Prisma.CarroCreateNestedManyWithoutUsuarioInput
   setups?: Prisma.SetupCreateNestedManyWithoutUsuarioInput
 }
@@ -267,7 +293,9 @@ export type UsuarioUncheckedCreateInput = {
   id?: number
   NM_cliente: string
   email: string
-  hash_senha: string
+  hash_senha?: string | null
+  token_esqueci_senha?: string | null
+  ativo?: boolean
   carros?: Prisma.CarroUncheckedCreateNestedManyWithoutUsuarioInput
   setups?: Prisma.SetupUncheckedCreateNestedManyWithoutUsuarioInput
 }
@@ -275,7 +303,9 @@ export type UsuarioUncheckedCreateInput = {
 export type UsuarioUpdateInput = {
   NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  hash_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  token_esqueci_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   carros?: Prisma.CarroUpdateManyWithoutUsuarioNestedInput
   setups?: Prisma.SetupUpdateManyWithoutUsuarioNestedInput
 }
@@ -284,7 +314,9 @@ export type UsuarioUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  hash_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  token_esqueci_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   carros?: Prisma.CarroUncheckedUpdateManyWithoutUsuarioNestedInput
   setups?: Prisma.SetupUncheckedUpdateManyWithoutUsuarioNestedInput
 }
@@ -293,20 +325,26 @@ export type UsuarioCreateManyInput = {
   id?: number
   NM_cliente: string
   email: string
-  hash_senha: string
+  hash_senha?: string | null
+  token_esqueci_senha?: string | null
+  ativo?: boolean
 }
 
 export type UsuarioUpdateManyMutationInput = {
   NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  hash_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  token_esqueci_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UsuarioUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  hash_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  token_esqueci_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UsuarioCountOrderByAggregateInput = {
@@ -314,6 +352,8 @@ export type UsuarioCountOrderByAggregateInput = {
   NM_cliente?: Prisma.SortOrder
   email?: Prisma.SortOrder
   hash_senha?: Prisma.SortOrder
+  token_esqueci_senha?: Prisma.SortOrder
+  ativo?: Prisma.SortOrder
 }
 
 export type UsuarioAvgOrderByAggregateInput = {
@@ -325,6 +365,8 @@ export type UsuarioMaxOrderByAggregateInput = {
   NM_cliente?: Prisma.SortOrder
   email?: Prisma.SortOrder
   hash_senha?: Prisma.SortOrder
+  token_esqueci_senha?: Prisma.SortOrder
+  ativo?: Prisma.SortOrder
 }
 
 export type UsuarioMinOrderByAggregateInput = {
@@ -332,6 +374,8 @@ export type UsuarioMinOrderByAggregateInput = {
   NM_cliente?: Prisma.SortOrder
   email?: Prisma.SortOrder
   hash_senha?: Prisma.SortOrder
+  token_esqueci_senha?: Prisma.SortOrder
+  ativo?: Prisma.SortOrder
 }
 
 export type UsuarioSumOrderByAggregateInput = {
@@ -345,6 +389,14 @@ export type UsuarioScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -386,7 +438,9 @@ export type UsuarioUpdateOneRequiredWithoutSetupsNestedInput = {
 export type UsuarioCreateWithoutCarrosInput = {
   NM_cliente: string
   email: string
-  hash_senha: string
+  hash_senha?: string | null
+  token_esqueci_senha?: string | null
+  ativo?: boolean
   setups?: Prisma.SetupCreateNestedManyWithoutUsuarioInput
 }
 
@@ -394,7 +448,9 @@ export type UsuarioUncheckedCreateWithoutCarrosInput = {
   id?: number
   NM_cliente: string
   email: string
-  hash_senha: string
+  hash_senha?: string | null
+  token_esqueci_senha?: string | null
+  ativo?: boolean
   setups?: Prisma.SetupUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
@@ -417,7 +473,9 @@ export type UsuarioUpdateToOneWithWhereWithoutCarrosInput = {
 export type UsuarioUpdateWithoutCarrosInput = {
   NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  hash_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  token_esqueci_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   setups?: Prisma.SetupUpdateManyWithoutUsuarioNestedInput
 }
 
@@ -425,14 +483,18 @@ export type UsuarioUncheckedUpdateWithoutCarrosInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  hash_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  token_esqueci_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   setups?: Prisma.SetupUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateWithoutSetupsInput = {
   NM_cliente: string
   email: string
-  hash_senha: string
+  hash_senha?: string | null
+  token_esqueci_senha?: string | null
+  ativo?: boolean
   carros?: Prisma.CarroCreateNestedManyWithoutUsuarioInput
 }
 
@@ -440,7 +502,9 @@ export type UsuarioUncheckedCreateWithoutSetupsInput = {
   id?: number
   NM_cliente: string
   email: string
-  hash_senha: string
+  hash_senha?: string | null
+  token_esqueci_senha?: string | null
+  ativo?: boolean
   carros?: Prisma.CarroUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
@@ -463,7 +527,9 @@ export type UsuarioUpdateToOneWithWhereWithoutSetupsInput = {
 export type UsuarioUpdateWithoutSetupsInput = {
   NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  hash_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  token_esqueci_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   carros?: Prisma.CarroUpdateManyWithoutUsuarioNestedInput
 }
 
@@ -471,7 +537,9 @@ export type UsuarioUncheckedUpdateWithoutSetupsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_cliente?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
-  hash_senha?: Prisma.StringFieldUpdateOperationsInput | string
+  hash_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  token_esqueci_senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   carros?: Prisma.CarroUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
@@ -520,6 +588,8 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   NM_cliente?: boolean
   email?: boolean
   hash_senha?: boolean
+  token_esqueci_senha?: boolean
+  ativo?: boolean
   carros?: boolean | Prisma.Usuario$carrosArgs<ExtArgs>
   setups?: boolean | Prisma.Usuario$setupsArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
@@ -530,6 +600,8 @@ export type UsuarioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   NM_cliente?: boolean
   email?: boolean
   hash_senha?: boolean
+  token_esqueci_senha?: boolean
+  ativo?: boolean
 }, ExtArgs["result"]["usuario"]>
 
 export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -537,6 +609,8 @@ export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   NM_cliente?: boolean
   email?: boolean
   hash_senha?: boolean
+  token_esqueci_senha?: boolean
+  ativo?: boolean
 }, ExtArgs["result"]["usuario"]>
 
 export type UsuarioSelectScalar = {
@@ -544,9 +618,11 @@ export type UsuarioSelectScalar = {
   NM_cliente?: boolean
   email?: boolean
   hash_senha?: boolean
+  token_esqueci_senha?: boolean
+  ativo?: boolean
 }
 
-export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "NM_cliente" | "email" | "hash_senha", ExtArgs["result"]["usuario"]>
+export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "NM_cliente" | "email" | "hash_senha" | "token_esqueci_senha" | "ativo", ExtArgs["result"]["usuario"]>
 export type UsuarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   carros?: boolean | Prisma.Usuario$carrosArgs<ExtArgs>
   setups?: boolean | Prisma.Usuario$setupsArgs<ExtArgs>
@@ -565,7 +641,9 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: number
     NM_cliente: string
     email: string
-    hash_senha: string
+    hash_senha: string | null
+    token_esqueci_senha: string | null
+    ativo: boolean
   }, ExtArgs["result"]["usuario"]>
   composites: {}
 }
@@ -995,6 +1073,8 @@ export interface UsuarioFieldRefs {
   readonly NM_cliente: Prisma.FieldRef<"Usuario", 'String'>
   readonly email: Prisma.FieldRef<"Usuario", 'String'>
   readonly hash_senha: Prisma.FieldRef<"Usuario", 'String'>
+  readonly token_esqueci_senha: Prisma.FieldRef<"Usuario", 'String'>
+  readonly ativo: Prisma.FieldRef<"Usuario", 'Boolean'>
 }
     
 

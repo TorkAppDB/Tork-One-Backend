@@ -1,10 +1,12 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module.js';
+import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
+import * as dotenv from 'dotenv';
 
 
 async function bootstrap() {
+  dotenv.config()
   const app = await NestFactory.create(AppModule, { cors: true });
 
   app.enableCors({
@@ -21,7 +23,8 @@ async function bootstrap() {
       forbidNonWhitelisted: true,
     }),
     );
-  
+    
+    
   //https://docs.nestjs.com/openapi/introduction
   const config = new DocumentBuilder()
     .setTitle('Tork One API')
@@ -39,6 +42,8 @@ async function bootstrap() {
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);
 
-  await app.listen(process.env.PORT || 3100);
+  await app.listen(process.env.PORT || 3100, '0.0.0.0');
 }
 bootstrap();
+
+
