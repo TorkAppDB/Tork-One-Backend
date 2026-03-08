@@ -118,7 +118,6 @@ export class CarroService {
           data: {
             ...dadosSemFlag,
             id_foto_modelo: null,
-            id_foto_customizada: null,
           },
           include: { 
             fotoCustomizada: true,
@@ -158,7 +157,6 @@ export class CarroService {
           data: {
             ...dadosSemFlag,
             id_foto_modelo: fotoModelo.id,
-            id_foto_customizada: null,
           },
           include: { 
             fotoCustomizada: true,
@@ -309,7 +307,6 @@ export class CarroService {
     await this.prisma.carro.update({
       where: { id: carroId },
       data: {
-        id_foto_customizada: null,
         id_foto_modelo: null,
       }
     });
