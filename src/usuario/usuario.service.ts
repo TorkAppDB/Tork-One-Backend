@@ -88,6 +88,7 @@ export class UsuarioService {
       throw new BadRequestException('Erro ao salvar token de reset: ' + error.message);
     }
   }
+  
   async findAndValidatePassword(email: string, senhaAntiga: string) {
     try {
       if (!senhaAntiga) {
