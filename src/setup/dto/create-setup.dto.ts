@@ -25,14 +25,14 @@ export class CreateSetupDto {
     map_piggyback: number;
 
     @ApiProperty({
-        description: 'Mapa (potência) do pedal chip - valor de 0 a 6',
+        description: 'Mapa/modo do pedal chip - valores de 0 a 8 (0-6 = MAP, 7 = Eco, 8 = Valet)',
         example: 4,
         minimum: 0,
-        maximum: 6
+        maximum: 8
     })
     @IsInt()
     @Min(0)
-    @Max(6)
+    @Max(8)
     @IsNotEmpty()
     map_pedalchip: number;
 
