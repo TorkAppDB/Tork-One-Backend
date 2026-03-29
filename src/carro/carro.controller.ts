@@ -61,6 +61,44 @@ export class CarroController {
     return this.carroService.update(+id, updateCarroDto, foto);
   }
 
+  @Patch(':id/vincular-bluetooth')
+  @ApiOperation({ summary: 'Vincular dispositivo Bluetooth ao carro' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth('access-token')
+  @ApiParam({ name: 'id', type: Number })
+  vincularBluetooth(
+    @Param('id') id: string,
+    @Body() vincularBluetoothDto: { endereco: string; nome?: string },
+    @Request() req,
+  ) {
+    return this.carroService.vincularBluetooth(+id, vincularBluetoothDto, req.user.id);
+  }
+
+  @Patch(':id/desvincular-bluetooth')
+  @ApiOperation({ summary: 'Desvincular dispositivo Bluetooth do carro' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth('access-token')
+  @ApiParam({ name: 'id', type: Number })
+  desvincularBluetooth(
+    @Param('id') id: string,
+    @Body() desvincularBluetoothDto: { endereco: string },
+    @Request() req,
+  ) {
+    return this.carroService.desvincularBluetooth(+id, desvincularBluetoothDto, req.user.id);
+  }
+
+  @Get(':id/dispositivos-salvos')
+  @ApiOperation({ summary: 'Listar dispositivos Bluetooth salvos de um carro' })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth('access-token')
+  @ApiParam({ name: 'id', type: Number })
+  findDispositivosSalvos(
+    @Param('id') id: string,
+    @Request() req,
+  ) {
+    return this.carroService.findDispositivosSalvos(+id, req.user.id);
+  }
+
   @Delete(':id')
   @ApiOperation({ summary: 'Deletar um carro por ID' })
   @UseGuards(JwtAuthGuard)

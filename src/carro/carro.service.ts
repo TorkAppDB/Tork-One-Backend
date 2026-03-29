@@ -1,6 +1,7 @@
 import { BadRequestException, HttpException, Injectable } from '@nestjs/common';
 import { CreateCarroDto } from './dto/create-carro.dto';
 import { UpdateCarroDto } from './dto/update-carro.dto';
+import { VincularBluetoothDto } from './dto/vincular-bluetooth.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CloudinaryService } from 'src/cloudinary/cloudinary.service';
 
@@ -257,6 +258,87 @@ export class CarroService {
       throw new HttpException(`Carro com id ${id} não encontrado`, 404);
     }
     return carro;
+  }
+
+  async vincularBluetooth(carroId: number, data: VincularBluetoothDto, idUsuarioLogado: number) {
+    const carro = await this.prisma.carro.findFirst({
+      where: {
+        id: carroId,
+        id_usuario: idUsuarioLogado,
+      },
+    });
+
+    if (!carro) {
+      throw new HttpException(`Carro com id ${carroId} não encontrado para este usuário`, 404);
+    }
+
+    // O schema atual não possui colunas para persistir dados de Bluetooth no carro.
+    // Esta função valida o vínculo e retorna o payload recebido para o fluxo mobile.
+    return {
+      message: 'Dispositivo Bluetooth vinculado com sucesso',
+      carro: {
+        id: carro.id,
+        NM_carro: carro.NM_carro,
+      },
+      dispositivo: {
+        id: data.endereco,
+        nome: data.nome ?? null,
+      },
+    };
+  }
+
+  async desvincularBluetooth(carroId: number, data: { endereco: string }, idUsuarioLogado: number) {
+    const carro = await this.prisma.carro.findFirst({
+      where: {
+        id: carroId,
+        id_usuario: idUsuarioLogado,
+      },
+    });
+
+    if (!carro) {
+      throw new HttpException(`Carro com id ${carroId} não encontrado para este usuário`, 404);
+    }
+
+    if (!data?.endereco) {
+      throw new BadRequestException('Endereco do dispositivo é obrigatório para desvincular');
+    }
+
+    // O schema atual não possui colunas para persistir dados de Bluetooth no carro.
+    // Esta função valida o desvínculo e retorna o payload recebido para o fluxo mobile.
+    return {
+      message: 'Dispositivo Bluetooth desvinculado com sucesso',
+      carro: {
+        id: carro.id,
+        NM_carro: carro.NM_carro,
+      },
+      dispositivo: {
+        id: data.endereco,
+      },
+    };
+  }
+
+  async findDispositivosSalvos(carroId: number, idUsuarioLogado: number) {
+    const carro = await this.prisma.carro.findFirst({
+      where: {
+        id: carroId,
+        id_usuario: idUsuarioLogado,
+      },
+    });
+
+    if (!carro) {
+      throw new HttpException(`Carro com id ${carroId} não encontrado para este usuário`, 404);
+    }
+
+    // O schema atual não possui colunas/tabela para persistir vínculo Bluetooth.
+    // Mantemos o contrato pronto para o app enquanto a persistência não é adicionada.
+    return {
+      message: 'Dispositivos salvos recuperados com sucesso',
+      carro: {
+        id: carro.id,
+        NM_carro: carro.NM_carro,
+      },
+      dispositivos: [],
+    };
   }
 
 
