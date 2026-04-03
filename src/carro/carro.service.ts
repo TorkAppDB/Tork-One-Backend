@@ -273,17 +273,23 @@ export class CarroService {
       throw new HttpException(`Carro com id ${carroId} não encontrado para este usuário`, 404);
     }
 
-    // O schema atual não possui colunas para persistir dados de Bluetooth no carro.
-    // Esta função valida o vínculo e retorna o payload recebido para o fluxo mobile.
+    const carroAtualizado = await this.prisma.carro.update({
+      where: { id: carroId },
+      data: {
+        endereco_bluetooth: data.endereco,
+        nome_bluetooth: data.nome ?? null,
+      },
+    });
+
     return {
       message: 'Dispositivo Bluetooth vinculado com sucesso',
       carro: {
-        id: carro.id,
-        NM_carro: carro.NM_carro,
+        id: carroAtualizado.id,
+        NM_carro: carroAtualizado.NM_carro,
       },
       dispositivo: {
-        id: data.endereco,
-        nome: data.nome ?? null,
+        id: carroAtualizado.endereco_bluetooth,
+        nome: carroAtualizado.nome_bluetooth,
       },
     };
   }
@@ -304,13 +310,22 @@ export class CarroService {
       throw new BadRequestException('Endereco do dispositivo é obrigatório para desvincular');
     }
 
-    // O schema atual não possui colunas para persistir dados de Bluetooth no carro.
-    // Esta função valida o desvínculo e retorna o payload recebido para o fluxo mobile.
+    // Opcional: Você pode checar se o endereço que estão tentando desvincular é o mesmo
+    // if (carro.endereco_bluetooth !== data.endereco) throw new BadRequestException...
+
+    const carroAtualizado = await this.prisma.carro.update({
+      where: { id: carroId },
+      data: {
+        endereco_bluetooth: null,
+        nome_bluetooth: null,
+      },
+    });
+
     return {
       message: 'Dispositivo Bluetooth desvinculado com sucesso',
       carro: {
-        id: carro.id,
-        NM_carro: carro.NM_carro,
+        id: carroAtualizado.id,
+        NM_carro: carroAtualizado.NM_carro,
       },
       dispositivo: {
         id: data.endereco,
@@ -330,15 +345,20 @@ export class CarroService {
       throw new HttpException(`Carro com id ${carroId} não encontrado para este usuário`, 404);
     }
 
-    // O schema atual não possui colunas/tabela para persistir vínculo Bluetooth.
-    // Mantemos o contrato pronto para o app enquanto a persistência não é adicionada.
+    const dispositivos = carro.endereco_bluetooth ? [
+      {
+        id: carro.endereco_bluetooth,
+        nome: carro.nome_bluetooth,
+      }
+    ] : [];
+
     return {
       message: 'Dispositivos salvos recuperados com sucesso',
       carro: {
         id: carro.id,
         NM_carro: carro.NM_carro,
       },
-      dispositivos: [],
+      dispositivos,
     };
   }
 
