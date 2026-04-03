@@ -1,4 +1,5 @@
 import { BadRequestException, HttpException, Injectable } from '@nestjs/common';
+import 'multer';
 import { CreateCarroDto } from './dto/create-carro.dto';
 import { UpdateCarroDto } from './dto/update-carro.dto';
 import { VincularBluetoothDto } from './dto/vincular-bluetooth.dto';
@@ -78,7 +79,7 @@ export class CarroService {
       });
 
       return carroCriado;
-    } catch (error) {
+    } catch (error: any) {
       throw new BadRequestException('Erro ao criar o carro: ' + error.message);
     }   
   }
@@ -215,7 +216,7 @@ export class CarroService {
         }
       });
       return carroAtualizado;
-    } catch (error) {
+    } catch (error: any) {
       console.error('Erro ao atualizar o carro:', error);
       throw new BadRequestException('Erro ao atualizar o carro: ' + error.message);
     }

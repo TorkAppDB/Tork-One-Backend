@@ -10,7 +10,7 @@ export class CreateCarroDto {
     })
     @IsString()
     @IsNotEmpty()
-    NM_carro: string;
+    NM_carro!: string;
 
     @ApiProperty({
         description: 'ID do usuário dono do carro',
@@ -19,7 +19,7 @@ export class CreateCarroDto {
     @Type(() => Number)
     @IsNotEmpty()
     @IsInt()
-    id_usuario: number;
+    id_usuario!: number;
 
     @ApiProperty({
         description: 'Foto customizada do carro (upload de arquivo)',

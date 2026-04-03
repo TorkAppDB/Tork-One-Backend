@@ -8,7 +8,7 @@ export class VincularBluetoothDto {
   })
   @IsString()
   @IsNotEmpty()
-  endereco: string;
+  endereco!: string;
 
   @ApiPropertyOptional({
     description: 'Nome do dispositivo Bluetooth (device.name)',

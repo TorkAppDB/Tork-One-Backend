@@ -43,6 +43,8 @@ export type CarroMinAggregateOutputType = {
   NM_carro: string | null
   id_usuario: number | null
   id_foto_modelo: number | null
+  endereco_bluetooth: string | null
+  nome_bluetooth: string | null
 }
 
 export type CarroMaxAggregateOutputType = {
@@ -50,6 +52,8 @@ export type CarroMaxAggregateOutputType = {
   NM_carro: string | null
   id_usuario: number | null
   id_foto_modelo: number | null
+  endereco_bluetooth: string | null
+  nome_bluetooth: string | null
 }
 
 export type CarroCountAggregateOutputType = {
@@ -57,6 +61,8 @@ export type CarroCountAggregateOutputType = {
   NM_carro: number
   id_usuario: number
   id_foto_modelo: number
+  endereco_bluetooth: number
+  nome_bluetooth: number
   _all: number
 }
 
@@ -78,6 +84,8 @@ export type CarroMinAggregateInputType = {
   NM_carro?: true
   id_usuario?: true
   id_foto_modelo?: true
+  endereco_bluetooth?: true
+  nome_bluetooth?: true
 }
 
 export type CarroMaxAggregateInputType = {
@@ -85,6 +93,8 @@ export type CarroMaxAggregateInputType = {
   NM_carro?: true
   id_usuario?: true
   id_foto_modelo?: true
+  endereco_bluetooth?: true
+  nome_bluetooth?: true
 }
 
 export type CarroCountAggregateInputType = {
@@ -92,6 +102,8 @@ export type CarroCountAggregateInputType = {
   NM_carro?: true
   id_usuario?: true
   id_foto_modelo?: true
+  endereco_bluetooth?: true
+  nome_bluetooth?: true
   _all?: true
 }
 
@@ -186,6 +198,8 @@ export type CarroGroupByOutputType = {
   NM_carro: string
   id_usuario: number
   id_foto_modelo: number | null
+  endereco_bluetooth: string | null
+  nome_bluetooth: string | null
   _count: CarroCountAggregateOutputType | null
   _avg: CarroAvgAggregateOutputType | null
   _sum: CarroSumAggregateOutputType | null
@@ -216,6 +230,8 @@ export type CarroWhereInput = {
   NM_carro?: Prisma.StringFilter<"Carro"> | string
   id_usuario?: Prisma.IntFilter<"Carro"> | number
   id_foto_modelo?: Prisma.IntNullableFilter<"Carro"> | number | null
+  endereco_bluetooth?: Prisma.StringNullableFilter<"Carro"> | string | null
+  nome_bluetooth?: Prisma.StringNullableFilter<"Carro"> | string | null
   fotoModelo?: Prisma.XOR<Prisma.FotoModeloNullableScalarRelationFilter, Prisma.FotoModeloWhereInput> | null
   usuario?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
   fotoCustomizada?: Prisma.XOR<Prisma.FotoCustomizadaNullableScalarRelationFilter, Prisma.FotoCustomizadaWhereInput> | null
@@ -226,6 +242,8 @@ export type CarroOrderByWithRelationInput = {
   NM_carro?: Prisma.SortOrder
   id_usuario?: Prisma.SortOrder
   id_foto_modelo?: Prisma.SortOrderInput | Prisma.SortOrder
+  endereco_bluetooth?: Prisma.SortOrderInput | Prisma.SortOrder
+  nome_bluetooth?: Prisma.SortOrderInput | Prisma.SortOrder
   fotoModelo?: Prisma.FotoModeloOrderByWithRelationInput
   usuario?: Prisma.UsuarioOrderByWithRelationInput
   fotoCustomizada?: Prisma.FotoCustomizadaOrderByWithRelationInput
@@ -239,6 +257,8 @@ export type CarroWhereUniqueInput = Prisma.AtLeast<{
   NM_carro?: Prisma.StringFilter<"Carro"> | string
   id_usuario?: Prisma.IntFilter<"Carro"> | number
   id_foto_modelo?: Prisma.IntNullableFilter<"Carro"> | number | null
+  endereco_bluetooth?: Prisma.StringNullableFilter<"Carro"> | string | null
+  nome_bluetooth?: Prisma.StringNullableFilter<"Carro"> | string | null
   fotoModelo?: Prisma.XOR<Prisma.FotoModeloNullableScalarRelationFilter, Prisma.FotoModeloWhereInput> | null
   usuario?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
   fotoCustomizada?: Prisma.XOR<Prisma.FotoCustomizadaNullableScalarRelationFilter, Prisma.FotoCustomizadaWhereInput> | null
@@ -249,6 +269,8 @@ export type CarroOrderByWithAggregationInput = {
   NM_carro?: Prisma.SortOrder
   id_usuario?: Prisma.SortOrder
   id_foto_modelo?: Prisma.SortOrderInput | Prisma.SortOrder
+  endereco_bluetooth?: Prisma.SortOrderInput | Prisma.SortOrder
+  nome_bluetooth?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CarroCountOrderByAggregateInput
   _avg?: Prisma.CarroAvgOrderByAggregateInput
   _max?: Prisma.CarroMaxOrderByAggregateInput
@@ -264,10 +286,14 @@ export type CarroScalarWhereWithAggregatesInput = {
   NM_carro?: Prisma.StringWithAggregatesFilter<"Carro"> | string
   id_usuario?: Prisma.IntWithAggregatesFilter<"Carro"> | number
   id_foto_modelo?: Prisma.IntNullableWithAggregatesFilter<"Carro"> | number | null
+  endereco_bluetooth?: Prisma.StringNullableWithAggregatesFilter<"Carro"> | string | null
+  nome_bluetooth?: Prisma.StringNullableWithAggregatesFilter<"Carro"> | string | null
 }
 
 export type CarroCreateInput = {
   NM_carro: string
+  endereco_bluetooth?: string | null
+  nome_bluetooth?: string | null
   fotoModelo?: Prisma.FotoModeloCreateNestedOneWithoutCarrosInput
   usuario: Prisma.UsuarioCreateNestedOneWithoutCarrosInput
   fotoCustomizada?: Prisma.FotoCustomizadaCreateNestedOneWithoutCarroInput
@@ -278,11 +304,15 @@ export type CarroUncheckedCreateInput = {
   NM_carro: string
   id_usuario: number
   id_foto_modelo?: number | null
+  endereco_bluetooth?: string | null
+  nome_bluetooth?: string | null
   fotoCustomizada?: Prisma.FotoCustomizadaUncheckedCreateNestedOneWithoutCarroInput
 }
 
 export type CarroUpdateInput = {
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoModelo?: Prisma.FotoModeloUpdateOneWithoutCarrosNestedInput
   usuario?: Prisma.UsuarioUpdateOneRequiredWithoutCarrosNestedInput
   fotoCustomizada?: Prisma.FotoCustomizadaUpdateOneWithoutCarroNestedInput
@@ -293,6 +323,8 @@ export type CarroUncheckedUpdateInput = {
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
   id_usuario?: Prisma.IntFieldUpdateOperationsInput | number
   id_foto_modelo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoCustomizada?: Prisma.FotoCustomizadaUncheckedUpdateOneWithoutCarroNestedInput
 }
 
@@ -301,10 +333,14 @@ export type CarroCreateManyInput = {
   NM_carro: string
   id_usuario: number
   id_foto_modelo?: number | null
+  endereco_bluetooth?: string | null
+  nome_bluetooth?: string | null
 }
 
 export type CarroUpdateManyMutationInput = {
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type CarroUncheckedUpdateManyInput = {
@@ -312,6 +348,8 @@ export type CarroUncheckedUpdateManyInput = {
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
   id_usuario?: Prisma.IntFieldUpdateOperationsInput | number
   id_foto_modelo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type CarroListRelationFilter = {
@@ -329,6 +367,8 @@ export type CarroCountOrderByAggregateInput = {
   NM_carro?: Prisma.SortOrder
   id_usuario?: Prisma.SortOrder
   id_foto_modelo?: Prisma.SortOrder
+  endereco_bluetooth?: Prisma.SortOrder
+  nome_bluetooth?: Prisma.SortOrder
 }
 
 export type CarroAvgOrderByAggregateInput = {
@@ -342,6 +382,8 @@ export type CarroMaxOrderByAggregateInput = {
   NM_carro?: Prisma.SortOrder
   id_usuario?: Prisma.SortOrder
   id_foto_modelo?: Prisma.SortOrder
+  endereco_bluetooth?: Prisma.SortOrder
+  nome_bluetooth?: Prisma.SortOrder
 }
 
 export type CarroMinOrderByAggregateInput = {
@@ -349,6 +391,8 @@ export type CarroMinOrderByAggregateInput = {
   NM_carro?: Prisma.SortOrder
   id_usuario?: Prisma.SortOrder
   id_foto_modelo?: Prisma.SortOrder
+  endereco_bluetooth?: Prisma.SortOrder
+  nome_bluetooth?: Prisma.SortOrder
 }
 
 export type CarroSumOrderByAggregateInput = {
@@ -470,6 +514,8 @@ export type CarroUncheckedUpdateManyWithoutFotoModeloNestedInput = {
 
 export type CarroCreateWithoutUsuarioInput = {
   NM_carro: string
+  endereco_bluetooth?: string | null
+  nome_bluetooth?: string | null
   fotoModelo?: Prisma.FotoModeloCreateNestedOneWithoutCarrosInput
   fotoCustomizada?: Prisma.FotoCustomizadaCreateNestedOneWithoutCarroInput
 }
@@ -478,6 +524,8 @@ export type CarroUncheckedCreateWithoutUsuarioInput = {
   id?: number
   NM_carro: string
   id_foto_modelo?: number | null
+  endereco_bluetooth?: string | null
+  nome_bluetooth?: string | null
   fotoCustomizada?: Prisma.FotoCustomizadaUncheckedCreateNestedOneWithoutCarroInput
 }
 
@@ -515,10 +563,14 @@ export type CarroScalarWhereInput = {
   NM_carro?: Prisma.StringFilter<"Carro"> | string
   id_usuario?: Prisma.IntFilter<"Carro"> | number
   id_foto_modelo?: Prisma.IntNullableFilter<"Carro"> | number | null
+  endereco_bluetooth?: Prisma.StringNullableFilter<"Carro"> | string | null
+  nome_bluetooth?: Prisma.StringNullableFilter<"Carro"> | string | null
 }
 
 export type CarroCreateWithoutFotoCustomizadaInput = {
   NM_carro: string
+  endereco_bluetooth?: string | null
+  nome_bluetooth?: string | null
   fotoModelo?: Prisma.FotoModeloCreateNestedOneWithoutCarrosInput
   usuario: Prisma.UsuarioCreateNestedOneWithoutCarrosInput
 }
@@ -528,6 +580,8 @@ export type CarroUncheckedCreateWithoutFotoCustomizadaInput = {
   NM_carro: string
   id_usuario: number
   id_foto_modelo?: number | null
+  endereco_bluetooth?: string | null
+  nome_bluetooth?: string | null
 }
 
 export type CarroCreateOrConnectWithoutFotoCustomizadaInput = {
@@ -548,6 +602,8 @@ export type CarroUpdateToOneWithWhereWithoutFotoCustomizadaInput = {
 
 export type CarroUpdateWithoutFotoCustomizadaInput = {
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoModelo?: Prisma.FotoModeloUpdateOneWithoutCarrosNestedInput
   usuario?: Prisma.UsuarioUpdateOneRequiredWithoutCarrosNestedInput
 }
@@ -557,10 +613,14 @@ export type CarroUncheckedUpdateWithoutFotoCustomizadaInput = {
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
   id_usuario?: Prisma.IntFieldUpdateOperationsInput | number
   id_foto_modelo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type CarroCreateWithoutFotoModeloInput = {
   NM_carro: string
+  endereco_bluetooth?: string | null
+  nome_bluetooth?: string | null
   usuario: Prisma.UsuarioCreateNestedOneWithoutCarrosInput
   fotoCustomizada?: Prisma.FotoCustomizadaCreateNestedOneWithoutCarroInput
 }
@@ -569,6 +629,8 @@ export type CarroUncheckedCreateWithoutFotoModeloInput = {
   id?: number
   NM_carro: string
   id_usuario: number
+  endereco_bluetooth?: string | null
+  nome_bluetooth?: string | null
   fotoCustomizada?: Prisma.FotoCustomizadaUncheckedCreateNestedOneWithoutCarroInput
 }
 
@@ -602,10 +664,14 @@ export type CarroCreateManyUsuarioInput = {
   id?: number
   NM_carro: string
   id_foto_modelo?: number | null
+  endereco_bluetooth?: string | null
+  nome_bluetooth?: string | null
 }
 
 export type CarroUpdateWithoutUsuarioInput = {
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoModelo?: Prisma.FotoModeloUpdateOneWithoutCarrosNestedInput
   fotoCustomizada?: Prisma.FotoCustomizadaUpdateOneWithoutCarroNestedInput
 }
@@ -614,6 +680,8 @@ export type CarroUncheckedUpdateWithoutUsuarioInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
   id_foto_modelo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoCustomizada?: Prisma.FotoCustomizadaUncheckedUpdateOneWithoutCarroNestedInput
 }
 
@@ -621,16 +689,22 @@ export type CarroUncheckedUpdateManyWithoutUsuarioInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
   id_foto_modelo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type CarroCreateManyFotoModeloInput = {
   id?: number
   NM_carro: string
   id_usuario: number
+  endereco_bluetooth?: string | null
+  nome_bluetooth?: string | null
 }
 
 export type CarroUpdateWithoutFotoModeloInput = {
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   usuario?: Prisma.UsuarioUpdateOneRequiredWithoutCarrosNestedInput
   fotoCustomizada?: Prisma.FotoCustomizadaUpdateOneWithoutCarroNestedInput
 }
@@ -639,6 +713,8 @@ export type CarroUncheckedUpdateWithoutFotoModeloInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
   id_usuario?: Prisma.IntFieldUpdateOperationsInput | number
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fotoCustomizada?: Prisma.FotoCustomizadaUncheckedUpdateOneWithoutCarroNestedInput
 }
 
@@ -646,6 +722,8 @@ export type CarroUncheckedUpdateManyWithoutFotoModeloInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   NM_carro?: Prisma.StringFieldUpdateOperationsInput | string
   id_usuario?: Prisma.IntFieldUpdateOperationsInput | number
+  endereco_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  nome_bluetooth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -655,6 +733,8 @@ export type CarroSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   NM_carro?: boolean
   id_usuario?: boolean
   id_foto_modelo?: boolean
+  endereco_bluetooth?: boolean
+  nome_bluetooth?: boolean
   fotoModelo?: boolean | Prisma.Carro$fotoModeloArgs<ExtArgs>
   usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   fotoCustomizada?: boolean | Prisma.Carro$fotoCustomizadaArgs<ExtArgs>
@@ -665,6 +745,8 @@ export type CarroSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   NM_carro?: boolean
   id_usuario?: boolean
   id_foto_modelo?: boolean
+  endereco_bluetooth?: boolean
+  nome_bluetooth?: boolean
   fotoModelo?: boolean | Prisma.Carro$fotoModeloArgs<ExtArgs>
   usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carro"]>
@@ -674,6 +756,8 @@ export type CarroSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   NM_carro?: boolean
   id_usuario?: boolean
   id_foto_modelo?: boolean
+  endereco_bluetooth?: boolean
+  nome_bluetooth?: boolean
   fotoModelo?: boolean | Prisma.Carro$fotoModeloArgs<ExtArgs>
   usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["carro"]>
@@ -683,9 +767,11 @@ export type CarroSelectScalar = {
   NM_carro?: boolean
   id_usuario?: boolean
   id_foto_modelo?: boolean
+  endereco_bluetooth?: boolean
+  nome_bluetooth?: boolean
 }
 
-export type CarroOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "NM_carro" | "id_usuario" | "id_foto_modelo", ExtArgs["result"]["carro"]>
+export type CarroOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "NM_carro" | "id_usuario" | "id_foto_modelo" | "endereco_bluetooth" | "nome_bluetooth", ExtArgs["result"]["carro"]>
 export type CarroInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   fotoModelo?: boolean | Prisma.Carro$fotoModeloArgs<ExtArgs>
   usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
@@ -712,6 +798,8 @@ export type $CarroPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     NM_carro: string
     id_usuario: number
     id_foto_modelo: number | null
+    endereco_bluetooth: string | null
+    nome_bluetooth: string | null
   }, ExtArgs["result"]["carro"]>
   composites: {}
 }
@@ -1142,6 +1230,8 @@ export interface CarroFieldRefs {
   readonly NM_carro: Prisma.FieldRef<"Carro", 'String'>
   readonly id_usuario: Prisma.FieldRef<"Carro", 'Int'>
   readonly id_foto_modelo: Prisma.FieldRef<"Carro", 'Int'>
+  readonly endereco_bluetooth: Prisma.FieldRef<"Carro", 'String'>
+  readonly nome_bluetooth: Prisma.FieldRef<"Carro", 'String'>
 }
     
 
