@@ -24,8 +24,10 @@ model Carro {
   NM_carro            String
   id_usuario          Int
   id_foto_modelo      Int?
-  endereco_bluetooth  String?
-  nome_bluetooth      String?
+  endereco_GPEDAL  String?
+  nome_GPEDAL      String?
+  endereco_PCHIP  String?
+  nome_PCHIP      String?
   
   fotoModelo          FotoModelo?      @relation(fields: [id_foto_modelo], references: [id])
   usuario             Usuario          @relation(fields: [id_usuario], references: [id])

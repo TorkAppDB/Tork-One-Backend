@@ -91,8 +91,10 @@ export const CarroScalarFieldEnum = {
   NM_carro: 'NM_carro',
   id_usuario: 'id_usuario',
   id_foto_modelo: 'id_foto_modelo',
-  endereco_bluetooth: 'endereco_bluetooth',
-  nome_bluetooth: 'nome_bluetooth'
+  endereco_GPEDAL: 'endereco_GPEDAL',
+  nome_GPEDAL: 'nome_GPEDAL',
+  endereco_PCHIP: 'endereco_PCHIP',
+  nome_PCHIP: 'nome_PCHIP'
 } as const
 
 export type CarroScalarFieldEnum = (typeof CarroScalarFieldEnum)[keyof typeof CarroScalarFieldEnum]
