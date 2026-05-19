@@ -48,10 +48,10 @@ export class AuthService {
       secret: process.env.JWT_SECRET,
       expiresIn: '30m', 
     });
-    const IP = process.env.IP_LOCAL;
-    // Pega a URL base do .env cadastro2... depende 
-    const backendUrl = `http://${IP}:3100`
-    const linkParaEmail = `${backendUrl}/auth/redirect-expo?token=${token}`;
+    
+    // Pega a URL base do backend (em produção será o link do Render, em dev o IP local)
+    const backendUrl = process.env.BACKEND_URL || `http://${process.env.IP_LOCAL || 'localhost'}:3100`;
+    const linkParaEmail = `${backendUrl}/auth/signup-redirect?token=${token}`;
     // Monta o Deep Link final
 
     // Chama o serviço de email (agora passando o nome, email e link)

@@ -13,15 +13,17 @@ import type { Response } from 'express'
 export class AuthController {
     constructor(private readonly authService: AuthService) {}
 
-    @Get('redirect-expo') // Rota do Trampolim
-    async redirectExpo(@Query('token') token: string, @Res() res: Response) {
-    //Quando for pra testar no aplicativo, mudar o link para `exp://${meuIp}:8081/--/cadastro2?token=${token}`
-    //E em produção, apenas passar a rota por meio do nome do aplicativo . Ex: torkone/cadastro2
-    const meuIp = process.env.IP_LOCAL; // Substitua pelo seu IP local
-    const expoUrl = `exp://${meuIp}:8081/--/cadastro2?token=${token}`;
+    @Get('signup-redirect') // Rota do Trampolim
+    async signupRedirect(@Query('token') token: string, @Res() res: Response) {
+    // Em produção, usamos o esquema do app (torkone://). Em desenvolvimento, usamos o exp:// do IP local.
+    const urlBaseApp = process.env.NODE_ENV === 'production' 
+      ? 'torkone://' 
+      : `exp://${process.env.IP_LOCAL || 'localhost'}:8081/--/`;
+      
+    const url = `${urlBaseApp}cadastro2?token=${token}`;
 
     // Faz o redirecionamento (Status 302)
-    return res.redirect(expoUrl);
+    return res.redirect(url);
   }
 
     @Post('pre-cadastro')
