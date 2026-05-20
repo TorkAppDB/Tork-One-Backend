@@ -15,10 +15,10 @@ export class AuthController {
 
     @Get('signup-redirect') // Rota do Trampolim
     async signupRedirect(@Query('token') token: string, @Res() res: Response) {
-    // Em produção, usamos o esquema do app (torkone://). Em desenvolvimento, usamos o exp:// do IP local.
-    const urlBaseApp = process.env.NODE_ENV === 'production' 
-      ? 'torkone://' 
-      : `exp://${process.env.IP_LOCAL || 'localhost'}:8081/--/`;
+    // Base do Deep Link do app, definida pela env APP_REDIRECT_URL:
+    //  - Produção / dev build: "torkone://" (padrão)
+    //  - Expo Go:              "exp://<SEU_IP>:8081/--/"
+    const urlBaseApp = process.env.APP_REDIRECT_URL ;
       
     const url = `${urlBaseApp}cadastro2?token=${token}`;
 

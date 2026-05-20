@@ -1518,6 +1518,11 @@ export type CarroFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Skip the first `n` Carros.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Carros.
+   */
   distinct?: Prisma.CarroScalarFieldEnum | Prisma.CarroScalarFieldEnum[]
 }
 

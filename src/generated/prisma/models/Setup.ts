@@ -1179,6 +1179,11 @@ export type SetupFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Skip the first `n` Setups.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Setups.
+   */
   distinct?: Prisma.SetupScalarFieldEnum | Prisma.SetupScalarFieldEnum[]
 }
 

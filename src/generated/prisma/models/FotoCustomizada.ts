@@ -1085,6 +1085,11 @@ export type FotoCustomizadaFindManyArgs<ExtArgs extends runtime.Types.Extensions
    * Skip the first `n` FotoCustomizadas.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of FotoCustomizadas.
+   */
   distinct?: Prisma.FotoCustomizadaScalarFieldEnum | Prisma.FotoCustomizadaScalarFieldEnum[]
 }
 

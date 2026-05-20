@@ -14,6 +14,7 @@ model Usuario {
   email               String  @unique
   hash_senha          String?
   token_esqueci_senha String?
+  token_cadastro      String?
   ativo               Boolean @default(false)
   carros              Carro[]
   setups              Setup[]

@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, HttpException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { UsuarioService } from 'src/usuario/usuario.service';
@@ -40,6 +40,14 @@ export class AuthService {
           hash_senha: null,
         },
       });
+    } else {
+      // Usuário já existe mas está inativo: atualiza o nome caso tenha mudado
+      if (user.NM_cliente !== dto.nome) {
+        user = await this.prisma.usuario.update({
+          where: { id: user.id },
+          data: { NM_cliente: dto.nome },
+        });
+      }
     }
 
     // Gera Token JWT (contém o ID do usuário)
@@ -49,6 +57,13 @@ export class AuthService {
       expiresIn: '30m', 
     });
     
+    // Salva o token no banco para poder invalidá-lo após o uso
+    // (impede que o mesmo link seja reutilizado para sobrescrever a senha)
+    await this.prisma.usuario.update({
+      where: { id: user.id },
+      data: { token_cadastro: token },
+    });
+
     // Pega a URL base do backend (em produção será o link do Render, em dev o IP local)
     const backendUrl = process.env.BACKEND_URL || `http://${process.env.IP_LOCAL || 'localhost'}:3100`;
     const linkParaEmail = `${backendUrl}/auth/signup-redirect?token=${token}`;
@@ -71,11 +86,22 @@ export class AuthService {
         });
 
         const usuarioId = payload.sub; 
+        // Verifica se o token recebido é o mesmo que está salvo no banco.
+        // Se não bater (ou estiver null), o link já foi usado ou substituído.
+        const usuario = await this.prisma.usuario.findUnique({
+          where: { id: usuarioId },
+        });
+
+        if (!usuario || usuario.token_cadastro !== dto.token) {
+          throw new UnauthorizedException('Link inválido ou já utilizado.');
+        }
+
         const hash = await bcrypt.hash(dto.senha_nova, 10);
 
         await this.prisma.usuario.update({
           where: { id: usuarioId },
           data: {
+            token_cadastro: null, // Invalida o token: impede a reutilização do link
             hash_senha: hash, 
             ativo: true,     
           },
@@ -84,6 +110,11 @@ export class AuthService {
         return { message: 'Conta ativada com sucesso!' };
 
       } catch (error) {
+        // Erros já tratados (ex.: "link já utilizado") são repassados;
+        // o resto (JWT inválido/expirado) vira a mensagem genérica.
+        if (error instanceof HttpException) {
+          throw error;
+        }
         throw new BadRequestException('Link inválido ou expirado.');
       }
     }          

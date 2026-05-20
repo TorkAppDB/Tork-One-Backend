@@ -64,12 +64,12 @@ export type ModelName = (typeof ModelName)[keyof typeof ModelName]
  * Enums
  */
 
-export const TransactionIsolationLevel = {
+export const TransactionIsolationLevel = runtime.makeStrictEnum({
   ReadUncommitted: 'ReadUncommitted',
   ReadCommitted: 'ReadCommitted',
   RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
-} as const
+} as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
@@ -80,6 +80,7 @@ export const UsuarioScalarFieldEnum = {
   email: 'email',
   hash_senha: 'hash_senha',
   token_esqueci_senha: 'token_esqueci_senha',
+  token_cadastro: 'token_cadastro',
   ativo: 'ativo'
 } as const
 
