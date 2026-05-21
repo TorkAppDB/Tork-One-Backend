@@ -14,6 +14,8 @@ export class MailService {
         user: process.env.TRANSPORTER_EMAIL,
         pass: process.env.TRANSPORTER_SENHA,
       },
+      connectionTimeout: 10000, // 10 segundos para conectar
+      greetingTimeout: 10000,   // 10 segundos para o greeting
     });
   }
 

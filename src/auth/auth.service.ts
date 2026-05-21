@@ -1,4 +1,4 @@
-import { BadRequestException, HttpException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, HttpException, Injectable, NotFoundException, UnauthorizedException, Logger } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { UsuarioService } from 'src/usuario/usuario.service';
@@ -11,6 +11,8 @@ import { AtualizarPerfilDto, AtualizarSenhaPerfilDto } from './dto/atualizar-per
 
 @Injectable()
 export class AuthService {
+    private readonly logger = new Logger(AuthService.name);
+
     constructor(
         private readonly usuarioService: UsuarioService,
         private readonly prisma: PrismaService,
@@ -70,11 +72,16 @@ export class AuthService {
     // Monta o Deep Link final
 
     // Chama o serviço de email (agora passando o nome, email e link)
-    await this.mailService.sendUserConfirmation(
-      user.NM_cliente, 
-      user.email, 
-      linkParaEmail
-    );
+    try {
+      await this.mailService.sendUserConfirmation(
+        user.NM_cliente, 
+        user.email, 
+        linkParaEmail
+      );
+    } catch (err) {
+      this.logger.error(`Falha ao enviar e-mail de cadastro para ${user.email}`, err?.stack);
+      // o usuário inativo já foi criado — não derrube a request por causa do e-mail
+    }
 
     return { message: 'Link de confirmação enviado para o e-mail.' };
   }
@@ -188,8 +195,13 @@ export class AuthService {
       }
       const resetToken = this.generateRandomToken();
       await this.usuarioService.saveResetToken(usuario.id, resetToken);
+      
       //manda o email
-      await this.mailService.sendResetPasswordToken(email, resetToken);
+      try {
+        await this.mailService.sendResetPasswordToken(email, resetToken);
+      } catch (err) {
+        this.logger.error(`Falha ao enviar e-mail de recuperação para ${email}`, err?.stack);
+      }
 
       return { message: 'Código de recuperação enviado para o email.' };
     }
