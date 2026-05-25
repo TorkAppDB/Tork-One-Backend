@@ -167,7 +167,11 @@ export class UsuarioService {
       throw new HttpException(`Usuário com id ${id} não encontrado`, 404);
     }
     try{
-      await this.prisma.usuario.delete({where: {id}});
+      await this.prisma.$transaction([
+        this.prisma.setup.deleteMany({ where: { id_usuario: id } }),
+        this.prisma.carro.deleteMany({ where: { id_usuario: id } }),
+        this.prisma.usuario.delete({ where: { id } }),
+      ]);
       return 'Usuário deletado com sucesso';
     } catch{
       throw new HttpException(`Erro ao deletar o usuário com id ${id}`, 400);
